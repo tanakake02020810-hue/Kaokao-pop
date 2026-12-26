@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183f39"><title>REVERSI | リバーシ</title>
+<style>
+:root{--cream:#fff7e7;--ink:#193d35;--muted:#6d837b;--gold:#e9c276;--green:#2c7b65;--dark:#173a34;--shadow:#173f362b}
+*{box-sizing:border-box}[hidden]{display:none!important}html{min-height:100%;background:#e3e8d9}body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 90% 0,#fff9dd 0,transparent 45%),radial-gradient(ellipse at 0 30%,#c7dfd1,transparent 65%),linear-gradient(155deg,#f5f5e8,#d7e5da);-webkit-tap-highlight-color:transparent}
+button,select{font:inherit}button{cursor:pointer;touch-action:manipulation;border:0;color:inherit}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ba8425;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+main{width:min(100%,480px);margin:auto;padding:max(14px,env(safe-area-inset-top)) 13px max(21px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:3px 3px 13px}
+.brand{display:flex;gap:10px;align-items:center}.sig{width:46px;height:46px;position:relative;border-radius:14px;background:linear-gradient(140deg,#3f9b7f,#143d31);border:1px solid #cfeaab;box-shadow:inset 0 1px #fff8,0 3px 0 #a5bcb0,0 5px 10px #0d392b22}.sig:before,.sig:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;box-shadow:0 3px 3px #092a2577,inset 0 0 0 1px #fff3}.sig:before{left:6px;top:6px;background:radial-gradient(circle at 35% 20%,#737e82,#182021 68%,#050708)}.sig:after{right:5px;bottom:5px;background:radial-gradient(circle at 35% 20%,#fff,#f8f0df 55%,#c6c8b5)}
+h1{font-weight:950;letter-spacing:-.055em;line-height:.96;font-size:clamp(28px,7.6vw,38px);margin:0;color:#244d40;text-shadow:0 1px white}.subtitle{font-size:10px;letter-spacing:.12em;font-weight:850;color:#72867c;margin-top:5px}
+.ghost{font-size:12px;font-weight:850;padding:10px 11px;border:1px solid #fff;border-radius:13px;background:linear-gradient(#fff,#ecf2e7);box-shadow:0 2px 0 #b9c9b7,0 3px 7px var(--shadow)}
+.panel{padding:12px;background:linear-gradient(150deg,#ffffffce,#f7f8eddd);border:1px solid white;border-radius:23px;box-shadow:0 3px 0 #b7c9bc,0 10px 25px #355b4930,inset 0 1px 0 #fff}
+.match{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:10px;font-size:12px;font-weight:800;color:#60786d}.pill{border-radius:99px;padding:5px 10px;background:#e7eee2;color:#446858}.chip{font-size:11px;font-weight:750;color:#6d8278}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:9px}.score{position:relative;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:7px;border:1px solid #dbe2d7;border-radius:16px;background:#f1f5ec;padding:10px 9px;box-shadow:inset 0 1px #fff;transition:background .2s,border .2s}
+.score.active{border:2px solid #cb9d4d;padding:9px 8px;background:linear-gradient(145deg,#fff8d9,#f8e8b9);box-shadow:0 1px 7px #c09a4d45}.score .who{font-weight:900;font-size:12px;line-height:1.2}.score small{display:block;font-size:10px;color:#789185;margin-top:3px}.score strong{font-size:30px;font-weight:950;font-variant-numeric:tabular-nums;line-height:1}
+.mini{width:29px;height:29px;border-radius:100%;box-shadow:0 3px 0 #0003,0 4px 4px #133c3444,inset 0 1px 1px #fff5}.mini.black,.front.black,.back.black{background:radial-gradient(ellipse at 35% 22%,#666e6d 0,#323b3b 28%,#171d1e 62%,#070d0e 100%);border:1px solid #343a3b;box-shadow:inset 0 1px 1px #ffffff56,inset 0 -3px 3px #0009,0 2px 2px #082e2770}
+.mini.white,.front.white,.back.white{background:radial-gradient(ellipse at 31% 18%,#fff 0,#fcf9eb 42%,#e6e2cf 72%,#b9c0b1 100%);border:1px solid #f1f0e0;box-shadow:inset 0 1px 2px #fff,inset 0 -3px 4px #6c796740,0 2px 2px #082e2770}
+.bar{height:6px;margin:11px 1px 9px;background:#dfe8dc;border-radius:99px;overflow:hidden;display:flex}.bar i{display:block;height:100%;transition:width .28s}.bar .b{background:#273630}.bar .w{background:#fff1c8;border-left:solid 1px #cabf9b}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:2px 0 10px;font-size:13px;min-height:32px;font-weight:900}.turn .badge{background:#e0ece0;padding:6px 11px;border-radius:99px;white-space:nowrap}.turn .badge.thinking{color:#43594c;animation:pulse 1s infinite alternate}.turn span:last-child{font-size:11px;color:#677f70;font-weight:750;text-align:right}
+@keyframes pulse{to{opacity:.5}}
+.frame{padding:8px;border:1px solid #14362e;border-radius:20px;background:linear-gradient(145deg,#5c8c72,#173830 53%,#2a5142);box-shadow:inset 0 1px 1px #b5d5ac,inset 0 -4px 7px #112c22,0 5px 0 #0f342d,0 11px 18px #23483c45}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border:2px solid #173b2f;border-radius:11px;overflow:hidden;background:#154c3b;gap:1px;box-shadow:inset 0 2px 7px #0f342c}
+.cell{padding:0;position:relative;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse at 12% 0,#70ad8d36,transparent 78%),linear-gradient(160deg,#468b6e,#2d795d);box-shadow:inset 0 1px 0 #a9dfac32,inset 0 -1px 0 #1c684a;overflow:hidden;border-radius:0;min-width:0}.cell:nth-child(16n+9),.cell:nth-child(16n+11),.cell:nth-child(16n+13),.cell:nth-child(16n+15),.cell:nth-child(16n+2),.cell:nth-child(16n+4),.cell:nth-child(16n+6),.cell:nth-child(16n+8){background:radial-gradient(ellipse at 12% 0,#8cc0a52e,transparent 78%),linear-gradient(160deg,#4e9477,#337e62)}
+.cell:focus-visible{outline:2px solid #fbe1a0;outline-offset:-3px;z-index:1}.cell:not(.filled):active{filter:brightness(1.14)}
+.cell .dot{width:25%;aspect-ratio:1;border-radius:50%;background:#e6f5cc9c;border:1px solid #edffebb0;box-shadow:0 0 8px #cfefb7;opacity:0;transition:opacity .16s}.cell.legal .dot{opacity:1}.cell .corner{position:absolute;width:4px;height:4px;border-radius:50%;background:#1d664d;opacity:.7}
+.stone{position:absolute;inset:11%;border-radius:50%;transform-style:preserve-3d;perspective:200px;will-change:transform}.stone[hidden]{display:none}.front,.back{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.back{transform:rotateY(180deg)}.stone.flip{animation:turnStone .36s cubic-bezier(.25,.7,.25,1) both}.stone.drop{animation:drop .24s cubic-bezier(.15,.82,.27,1.14) both}
+@keyframes turnStone{0%{transform:perspective(160px) rotateY(180deg) scale(1)}45%{transform:perspective(160px) rotateY(90deg) scale(1.1)}100%{transform:perspective(160px) rotateY(0deg) scale(1)}}
+@keyframes drop{0%{transform:scale(.68) translateY(-7%);opacity:.4}75%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+.cell.last:after{content:"";position:absolute;inset:4px;border:2px solid #eaca81bb;pointer-events:none;border-radius:8px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:17px}.control{min-height:45px;background:linear-gradient(#fff,#e8f0e5);border:1px solid white;border-radius:14px;box-shadow:0 3px 0 #b4c6b4,0 4px 9px #3c644126;font-size:12px;font-weight:850;display:flex;align-items:center;justify-content:center;gap:4px}.control.primary{background:linear-gradient(#6b9c82,#356852);color:white;box-shadow:0 3px 0 #254d3a,0 5px 10px #2d69433d}.control:active:not(:disabled),.ghost:active{transform:translateY(2px);box-shadow:none}
+.note{text-align:center;font-size:11px;font-weight:750;color:#728679;margin:12px 0 3px;min-height:17px}
+.bottom{display:flex;justify-content:space-between;gap:5px;align-items:center;padding:17px 3px 0;font-size:12px}.bottom a{text-decoration:none;font-weight:850;color:#3d7059;padding:7px 2px}.bottom button{color:#496f59;background:none;font-weight:850;padding:7px 3px}
+dialog{border:1px solid #fff;background:linear-gradient(140deg,#fffdf2,#edf3e7);color:var(--ink);border-radius:25px;padding:22px;width:min(92%,410px);box-shadow:0 18px 50px #102d2565;max-height:90dvh}dialog::backdrop{background:#102d26ae;backdrop-filter:blur(3px)}dialog h2{font-size:24px;letter-spacing:-.04em;margin:0 0 13px}dialog p{font-size:13px;line-height:1.65;color:#587267}.fields{display:grid;gap:13px}.fields label{display:grid;gap:5px;font-size:12px;font-weight:850}.fields select{width:100%;border:1px solid #c8d9cb;border-radius:12px;background:white;color:#244d40;font-weight:750;padding:10px}.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice button{padding:12px 3px;background:#fff;border:1px solid #cbdbcd;border-radius:11px;font-weight:850}.choice button[aria-pressed=true]{background:#396e56;color:white;border-color:#396e56}.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.result-logo{font-size:40px;line-height:1;text-align:center;margin:4px 0 7px}.result-title{text-align:center!important;font-size:31px!important}.result-score{font-size:40px!important;text-align:center;font-weight:950;letter-spacing:.06em;color:#315b4a!important;margin:4px 0 10px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.statgrid div{padding:8px 1px;background:#fff;border-radius:12px;border:1px solid #dce8d8;font-size:11px;font-weight:750;color:#70877b}.statgrid strong{display:block;font-size:24px;color:#254d40}.rule-list{font-size:13px;line-height:1.8;padding-left:20px}.fine{font-size:10px!important;color:#8a9a8e!important}
+@media(max-width:350px){main{padding:11px 7px}.panel{padding:9px}.score{grid-template-columns:27px 1fr auto;gap:4px}.mini{width:25px;height:25px}.score strong{font-size:25px}.frame{padding:6px}.controls{gap:5px}.control{font-size:11px}header .ghost{padding:9px 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main><header><div class="brand"><span class="sig" aria-hidden="true"></span><div><h1>REVERSI</h1><div class="subtitle">CLASSIC BOARD GAME · v1.00</div></div></div><button class="ghost" id="help">遊び方</button></header>
+<section class="panel"><div class="match"><span class="pill" id="modeLabel">CPU対戦 · ふつう</span><span class="chip" id="movesLabel">残り 60 マス</span></div>
+<div class="scoreboard"><div class="score" id="blackScore"><span class="mini black"></span><div class="who">黒<small id="blackName">あなた</small></div><strong id="blackCount">2</strong></div><div class="score" id="whiteScore"><span class="mini white"></span><div class="who">白<small id="whiteName">CPU</small></div><strong id="whiteCount">2</strong></div></div><div class="bar" aria-hidden="true"><i class="b" id="blackBar"></i><i class="w" id="whiteBar"></i></div>
+<div class="turn" aria-live="polite"><span class="badge" id="turnText">あなたの番</span><span id="turnSub">光っている場所に置けます</span></div>
+<div class="frame"><div class="board" id="board" role="group" aria-label="リバーシ盤面"></div></div>
+<div class="controls"><button class="control" id="undo">↶ 待った</button><button class="control" id="hints" aria-pressed="true">● ガイド ON</button><button class="control primary" id="newGame">＋ 新しい対戦</button></div><p class="note" id="note" role="status">途中の対戦は自動保存されます</p></section>
+<div class="bottom"><a href="./">← ゲーム選択</a><button id="stats">🏆 戦績</button><button id="audio" aria-pressed="true">音 ON</button></div></main>
+<dialog id="setup"><h2>新しい対戦</h2><p id="setupNote">対戦モードを選択してください。</p><div class="fields"><div class="choice"><button id="cpuMode" aria-pressed="true">1人で CPU対戦</button><button id="twoMode" aria-pressed="false">2人で対戦</button></div><label id="difficultyLabel">CPUの強さ<select id="difficulty"><option value="easy">やさしい</option><option value="normal" selected>ふつう</option><option value="hard">むずかしい</option></select></label><label id="sideLabel">あなたの石<select id="side"><option value="1">黒（先手）</option><option value="-1">白（後手）</option></select></label></div><div class="dialog-actions"><button class="control" id="cancelSetup">戻る</button><button class="control primary" id="start">対戦開始</button></div></dialog>
+<dialog id="rules"><h2>遊び方</h2><ol class="rule-list"><li>黒が先手。相手の石を挟める場所に置きます。</li><li>上下・左右・斜めの8方向で、挟んだ石が自分の色に変わります。</li><li>置ける場所がない場合は自動でパス。両方置けなくなると終了です。</li><li>最後に石が多い方の勝ち！</li></ol><p>ガイドをONにすると、置けるマスが光ります。CPU対戦では「待った」で自分の直前の手まで戻れます。</p><form method="dialog"><button class="control primary" style="width:100%">閉じる</button></form></dialog>
+<dialog id="record"><h2>CPU対戦の戦績</h2><div class="statgrid"><div><strong id="wins">0</strong>勝ち</div><div><strong id="losses">0</strong>負け</div><div><strong id="draws">0</strong>引き分け</div></div><p id="statDetails"></p><p id="twoCount"></p><p class="fine">この端末に保存されます。</p><form method="dialog"><button class="control primary" style="width:100%">閉じる</button></form></dialog>
+<dialog id="result"><div class="result-logo" id="resultIcon">🏆</div><h2 class="result-title" id="resultTitle">勝利！</h2><p class="result-score" id="resultScore"></p><p id="resultDetail" style="text-align:center"></p><div class="dialog-actions"><button class="control" id="review">盤面を見る</button><button class="control primary" id="again">もう一度</button></div></dialog>
+<script>
+function createReversiEngine(){
+ const D=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+ const P=[100,-28,12,6,6,12,-28,100,-28,-45,-5,-4,-4,-5,-45,-28,12,-5,7,3,3,7,-5,12,6,-4,3,1,1,3,-4,6,6,-4,3,1,1,3,-4,6,12,-5,7,3,3,7,-5,12,-28,-45,-5,-4,-4,-5,-45,-28,100,-28,12,6,6,12,-28,100];
+ function initial(){const b=Array(64).fill(0);b[27]=b[36]=-1;b[28]=b[35]=1;return b}
+ function opposite(p){return -p}
+ function flips(b,i,p){if(i<0||i>=64||b[i]!==0)return [];let out=[],r=i>>3,c=i&7;for(const [dr,dc] of D){let y=r+dr,x=c+dc,line=[];while(y>=0&&y<8&&x>=0&&x<8&&b[y*8+x]===-p){line.push(y*8+x);y+=dr;x+=dc}if(line.length&&y>=0&&y<8&&x>=0&&x<8&&b[y*8+x]===p)out.push(...line)}return out}
+ function moves(b,p){let ms=[];for(let i=0;i<64;i++)if(!b[i]){let f=flips(b,i,p);if(f.length)ms.push({i,f})}return ms}
+ function apply(b,p,m){let c=b.slice();c[m.i]=p;for(const i of m.f)c[i]=p;return c}
+ function tally(b){let black=0,white=0;for(const v of b)if(v===1)black++;else if(v===-1)white++;return {black,white,empty:64-black-white}}
+ function advance(b,p){if(moves(b,-p).length)return {turn:-p,passed:0,done:false};if(moves(b,p).length)return {turn:p,passed:-p,done:false};return {turn:p,passed:0,done:true}}
+ function evalBoard(b,p){
+  let own=0,opp=0,pos=0,front=0,empty=0,corner=0;
+  for(let i=0;i<64;i++){
+   if(!b[i]){empty++;continue}
+   const sign=b[i]===p?1:-1; if(sign===1)own++;else opp++;
+   pos+=P[i]*sign;
+   if([0,7,56,63].includes(i))corner+=sign;
+   const r=i>>3,c=i&7;
+   if(D.some(([dy,dx])=>{let y=r+dy,x=c+dx;return y>=0&&y<8&&x>=0&&x<8&&!b[y*8+x]}))front-=sign;
+  }
+  const mob=moves(b,p).length-moves(b,-p).length;
+  return pos+mob*(empty>18?10:6)+front*(empty>15?5:2)+corner*45+(own-opp)*(empty>32?-1:empty>10?1:7);
+ }
+ function choose(b,p,level='normal',budget){
+  const legal=moves(b,p);if(!legal.length)return null;if(legal.length===1)return legal[0].i;
+  if(level==='easy'){
+   // Easy makes occasional imperfect placements, without illegal or aimless moves.
+   if(Math.random()<.58)return legal[Math.floor(Math.random()*legal.length)].i;
+   return legal.slice().sort((a,z)=>P[z.i]-P[a.i]+.35*(z.f.length-a.f.length))[0].i;
+  }
+  let start=Date.now(),limit=budget??(level==='hard'?430:180),nodes=0,abort={};
+  const empties=tally(b).empty,maxDepth=level==='hard'?(empties<=10?empties+1:6):3;
+  let best=legal.slice().sort((x,y)=>P[y.i]-P[x.i])[0].i;
+  function search(board,turn,depth,alpha,beta){
+   if((++nodes&63)===0&&Date.now()-start>=limit)throw abort;
+   const ms=moves(board,turn);
+   if(!ms.length){if(!moves(board,-turn).length){const t=tally(board),diff=(t.black-t.white)*p;return diff===0?0:Math.sign(diff)*100000+diff*100}if(depth<=0)return evalBoard(board,p);return search(board,-turn,depth-1,alpha,beta)}
+   if(depth<=0)return evalBoard(board,p);
+   ms.sort((a,z)=>P[z.i]-P[a.i]);
+   const max=turn===p;let v=max?-Infinity:Infinity;
+   for(const m of ms){
+    const n=search(apply(board,turn,m),-turn,depth-1,alpha,beta);
+    if(max){v=Math.max(v,n);alpha=Math.max(alpha,v)}else{v=Math.min(v,n);beta=Math.min(beta,v)}
+    if(alpha>=beta)break;
+   }
+   return v;
+  }
+  for(let depth=1;depth<=maxDepth;depth++){
+   let value=-Infinity,next=best;let order=legal.slice().sort((a,z)=>a.i===best?-1:z.i===best?1:P[z.i]-P[a.i]);
+   try{for(const m of order){if(Date.now()-start>=limit)throw abort;const v=search(apply(b,p,m),-p,depth-1,value,Infinity);if(v>value){value=v;next=m.i}}best=next;if(Math.abs(value)>=100000||depth>=empties+1)break}catch(e){if(e!==abort)throw e;break}
+  }
+  return best;
+ }
+ return {initial,opposite,flips,moves,apply,tally,advance,choose};
+}
+const E=createReversiEngine(),$=id=>document.getElementById(id),KEY='reversi-classic-v1';
+const levelName={easy:'やさしい',normal:'ふつう',hard:'むずかしい'};
+const blankStats=()=>({easy:{win:0,loss:0,draw:0},normal:{win:0,loss:0,draw:0},hard:{win:0,loss:0,draw:0},two:0});
+const newGame=(mode='cpu',level='normal',human=1)=>({board:E.initial(),turn:1,mode,level,human,last:-1,passed:0,done:false,recorded:false,history:[]});
+let state=newGame(),stats=blankStats(),prefs={hints:true,sound:true},storageOK=true,choice='cpu',timer=null,worker=null,watchdog=null,request=0,busy=false,audioCtx;
+const sideName=p=>p===1?'黒':'白';
+function validBoard(b){return Array.isArray(b)&&b.length===64&&b.every(x=>x===0||x===1||x===-1)}
+function validSnap(s){return s&&validBoard(s.board)&&[1,-1].includes(s.turn)&&Number.isInteger(s.last)&&s.last>=-1&&s.last<64}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;if(d.prefs)prefs={hints:d.prefs.hints!==false,sound:d.prefs.sound!==false};for(const level of ['easy','normal','hard'])for(const k of ['win','loss','draw']){const n=d.stats?.[level]?.[k];if(Number.isSafeInteger(n)&&n>=0)stats[level][k]=n}if(Number.isSafeInteger(d.stats?.two)&&d.stats.two>=0)stats.two=d.stats.two;
+ const s=d.state;if(s&&validSnap(s)&&['cpu','two'].includes(s.mode)&&levelName[s.level]&&[1,-1].includes(s.human)){
+ state={...s,history:Array.isArray(s.history)?s.history.filter(validSnap).slice(-60):[],passed:[1,-1].includes(s.passed)?s.passed:0,recorded:s.recorded===true,done:s.done===true};
+ const legal=E.moves(state.board,state.turn),opp=E.moves(state.board,-state.turn);
+ if(!legal.length&&opp.length){state.passed=state.turn;state.turn=-state.turn;state.done=false}else if(!legal.length&&!opp.length)state.done=true;else if(legal.length)state.done=false;
+ }}catch{storageOK=false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({state,stats,prefs}));storageOK=true}catch{storageOK=false}}
+function note(t){$('note').textContent=t|| (storageOK?'途中の対戦は自動保存されます':'端末の保存設定を確認してください')}
+function isCpu(){return state.mode==='cpu'&&state.turn!==state.human&&!state.done}
+function displayWho(p){return state.mode==='two'?sideName(p):p===state.human?'あなた':'CPU'}
+function speakStone(flipCount=1){if(!prefs.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!audioCtx)audioCtx=new A();audioCtx.resume().catch(()=>{});const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(300+Math.min(flipCount,6)*30,t);o.frequency.exponentialRampToValueAtTime(125,t+.085);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.007);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.13);o.onended=()=>{o.disconnect();g.disconnect()}}catch{}}
+const cells=[];
+for(let i=0;i<64;i++){const b=document.createElement('button');b.className='cell';b.type='button';b.dataset.i=i;b.innerHTML='<span class="dot" aria-hidden="true"></span><span class="stone" hidden aria-hidden="true"><span class="front"></span><span class="back"></span></span>';b.addEventListener('click',()=>humanMove(i));$('board').append(b);cells.push(b)}
+let prev=Array(64).fill(0);
+function render(anim=false){
+ const t=E.tally(state.board),legal=state.done?[]:E.moves(state.board,state.turn),allowed=new Set(legal.map(x=>x.i));
+ $('modeLabel').textContent=state.mode==='cpu'?'CPU対戦 · '+levelName[state.level]:'2人で対戦';
+ $('movesLabel').textContent='残り '+t.empty+' マス';$('blackCount').textContent=t.black;$('whiteCount').textContent=t.white;
+ $('blackName').textContent=state.mode==='cpu'?(state.human===1?'あなた':'CPU'):'先手';$('whiteName').textContent=state.mode==='cpu'?(state.human===-1?'あなた':'CPU'):'後手';
+ $('blackScore').classList.toggle('active',!state.done&&state.turn===1);$('whiteScore').classList.toggle('active',!state.done&&state.turn===-1);
+ $('blackBar').style.width=(t.black/64*100)+'%';$('whiteBar').style.width=(t.white/64*100)+'%';
+ $('turnText').textContent=state.done?'対戦終了':isCpu()?'CPU 考え中…':displayWho(state.turn)+'の番 · '+sideName(state.turn);$('turnText').classList.toggle('thinking',isCpu());
+ $('turnSub').textContent=state.done?'黒 '+t.black+' : 白 '+t.white:state.passed?sideName(state.passed)+'はパス':isCpu()?'しばらく待ってね':legal.length+'か所に置けます';
+ for(let i=0;i<64;i++){
+  const c=cells[i],p=state.board[i],old=prev[i],stone=c.querySelector('.stone'),front=stone.querySelector('.front'),back=stone.querySelector('.back'),can=!isCpu()&&allowed.has(i);
+  c.classList.toggle('filled',!!p);c.classList.toggle('legal',prefs.hints&&can);c.classList.toggle('last',i===state.last&&!!p);
+  c.setAttribute('aria-label',(1+(i>>3))+'行 '+(1+(i&7))+'列 '+(p?sideName(p)+'石':can?'置ける':'空き'));
+  c.setAttribute('aria-disabled',String(!can));
+  if(old!==p||!anim){
+   stone.classList.remove('flip','drop');stone.hidden=!p;
+   if(p){front.className='front '+(p===1?'black':'white');back.className='back '+(p===1?'white':'black');if(anim&&old!==p){void stone.offsetWidth;stone.classList.add(old?'flip':'drop')}}
+  }
+ }
+ prev=state.board.slice();
+ $('undo').disabled=state.done||!state.history.some(s=>state.mode==='two'||s.turn===state.human);$('hints').textContent='● ガイド '+(prefs.hints?'ON':'OFF');$('hints').setAttribute('aria-pressed',String(prefs.hints));$('audio').textContent='音 '+(prefs.sound?'ON':'OFF');$('audio').setAttribute('aria-pressed',String(prefs.sound));
+}
+function cancelCPU(){request++;busy=false;if(watchdog){clearTimeout(watchdog);watchdog=null}if(timer){clearTimeout(timer);timer=null}if(worker){worker.terminate();worker=null}}
+function scheduleCPU(){
+ if(!isCpu()||busy||$('setup').open)return;busy=true;const token=++request;
+ timer=setTimeout(()=>{
+  timer=null;if(token!==request||!isCpu())return;
+  const payload={board:state.board.slice(),turn:state.turn,level:state.level};
+  const finish=i=>{if(token!==request)return;if(watchdog){clearTimeout(watchdog);watchdog=null}if(worker){worker.terminate();worker=null}busy=false;
+    if(!isCpu())return;const legal=E.moves(state.board,state.turn);if(!legal.length){const a=E.advance(state.board,-state.turn);Object.assign(state,a);save();render();if(state.done)gameOver();else scheduleCPU();return}
+    const m=legal.find(x=>x.i===i)||legal[0];commit(m);
+  };
+  try{const src='const E=('+createReversiEngine.toString()+')();onmessage=e=>{const p=e.data;postMessage(E.choose(p.board,p.turn,p.level))}';const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=e=>finish(e.data);worker.onerror=()=>finish(E.choose(payload.board,payload.turn,payload.level==='easy'?'easy':'normal',75));worker.postMessage(payload);watchdog=setTimeout(()=>finish(null),1800);
+  }catch{finish(E.choose(payload.board,payload.turn,payload.level==='easy'?'easy':'normal',75))}
+ },350);
+}
+function commit(m){
+ if(state.done)return;const p=state.turn;state.history.push({board:state.board.slice(),turn:p,last:state.last,passed:state.passed});state.board=E.apply(state.board,p,m);state.last=m.i;Object.assign(state,E.advance(state.board,p));if(state.done)recordResult();save();render(true);speakStone(m.f.length);
+ note(state.done?'対戦終了':state.passed?sideName(state.passed)+'は置ける場所がないためパス':sideName(p)+'が '+m.f.length+' 枚ひっくり返しました');
+ if(state.done)gameOver();else scheduleCPU();
+}
+function humanMove(i){
+ if(state.done||isCpu())return;const f=E.flips(state.board,i,state.turn);if(!f.length){note('相手の石を挟める場所に置いてね');return}commit({i,f});
+}
+function recordResult(){
+ if(state.recorded)return;const t=E.tally(state.board),diff=t.black-t.white;
+ if(state.mode==='two')stats.two++;else stats[state.level][diff===0?'draw':diff*state.human>0?'win':'loss']++;
+ state.recorded=true;
+}
+function gameOver(){const t=E.tally(state.board),diff=t.black-t.white,win=diff*state.human;
+ $('resultIcon').textContent=diff===0?'🤝':state.mode==='two'||win>0?'🏆':'☆';
+ $('resultTitle').textContent=diff===0?'引き分け！':state.mode==='two'?sideName(Math.sign(diff))+'の勝ち！':win>0?'勝利！':'次は勝とう！';
+ $('resultScore').textContent='⚫ '+t.black+' : '+t.white+' ⚪';$('resultDetail').textContent=state.mode==='cpu'?'CPU '+levelName[state.level]:'2人で対戦';
+ if(!$('result').open)$('result').showModal();
+}
+function undo(){if(state.done)return;let i=state.history.length-1;if(state.mode==='cpu')while(i>=0&&state.history[i].turn!==state.human)i--;if(i<0)return;cancelCPU();const s=state.history[i];state.history=state.history.slice(0,i);Object.assign(state,s,{done:false,recorded:false});save();render();note('直前の手に戻しました');scheduleCPU()}
+function chooseMode(mode){choice=mode;$('cpuMode').setAttribute('aria-pressed',String(mode==='cpu'));$('twoMode').setAttribute('aria-pressed',String(mode==='two'));$('difficultyLabel').hidden=mode==='two';$('sideLabel').hidden=mode==='two';$('difficulty').disabled=mode==='two';$('side').disabled=mode==='two'}
+function openSetup(){cancelCPU();chooseMode(state.mode);$('difficulty').value=state.level;$('side').value=String(state.human);$('setupNote').textContent=!state.done&&state.history.length?'対戦を開始すると、現在の対戦は終了します。':'対戦モードを選択してください。';$('setup').showModal()}
+function start(){cancelCPU();const level=$('difficulty').value,human=Number($('side').value);state=newGame(choice,level,human);save();$('setup').close();render();note();scheduleCPU()}
+$('cpuMode').onclick=()=>chooseMode('cpu');$('twoMode').onclick=()=>chooseMode('two');$('cancelSetup').onclick=()=>$('setup').close();$('setup').addEventListener('close',scheduleCPU);$('start').onclick=start;$('newGame').onclick=openSetup;$('help').onclick=()=>$('rules').showModal();$('undo').onclick=undo;
+$('hints').onclick=()=>{prefs.hints=!prefs.hints;save();render();note(prefs.hints?'置ける場所を表示します':'ガイドを非表示にしました')};
+$('audio').onclick=()=>{prefs.sound=!prefs.sound;save();render();if(prefs.sound)speakStone()};
+$('review').onclick=()=>$('result').close();$('again').onclick=()=>{$('result').close();openSetup()};
+$('stats').onclick=()=>{const all=['easy','normal','hard'].reduce((s,k)=>[s[0]+stats[k].win,s[1]+stats[k].loss,s[2]+stats[k].draw],[0,0,0]);$('wins').textContent=all[0];$('losses').textContent=all[1];$('draws').textContent=all[2];$('statDetails').textContent=['easy','normal','hard'].map(k=>levelName[k]+' '+stats[k].win+'勝 '+stats[k].loss+'敗 '+stats[k].draw+'分').join(' ／ ');$('twoCount').textContent='2人対戦の完了数：'+stats.two;$('record').showModal()};
+load();if(state.done&&!state.recorded)recordResult();save();render();note();scheduleCPU();
+window.addEventListener('pagehide',save);
+</script></body></html>
