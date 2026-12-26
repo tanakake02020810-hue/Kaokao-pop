@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f5ef"><title>JIRO DOKU</title><!-- v1.23 -->
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f5ef"><title>JIRO DOKU</title><!-- v1.24 -->
 <style>
 :root{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;color:#344b46;background:#f8f5ef;font-size:15px;--ink:#344b46;--muted:#6f8079;--line:#dcded5;--green:#416b5c}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 10% 0,#e6f0e7,transparent 45%),radial-gradient(ellipse at 100% 90%,#f6e6e6,transparent 50%),#f8f5ef}button,select{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation;border:1px solid var(--line);background:#fffdf8;border-radius:13px;padding:11px 12px;font-weight:650}button:active{transform:scale(.97)}button:focus-visible,select:focus-visible{outline:3px solid #769d91;outline-offset:2px}button:disabled{opacity:.42;cursor:default}main{max-width:500px;margin:auto;padding:18px 16px max(22px,env(safe-area-inset-bottom));}header{display:flex;align-items:center;gap:10px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;flex:1}.logo{width:54px;height:54px;border-radius:50%;background:#fffdf8;object-fit:contain;padding:3px;box-shadow:0 3px 12px #6a847522}h1{font-size:25px;letter-spacing:.035em;margin:0;font-weight:850;line-height:1.1}header p{font-size:11px;letter-spacing:.10em;color:var(--muted);margin:5px 0 0}.icon{min-width:42px;padding:10px 8px;font-size:13px}.card{background:#fffdf8;border:1px solid #e8e7dd;border-radius:21px;padding:14px;box-shadow:0 8px 30px #546b5710}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.level{display:flex;flex-direction:column;gap:3px}.label{font-size:11px;color:var(--muted);font-weight:700}select{border:0;background:transparent;font-weight:800;font-size:17px;max-width:155px}.new{background:var(--green);color:white;border-color:var(--green);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:13px;padding:10px 0;background:#f3f4ee;border-radius:13px;text-align:center}.stats>div+div{border-left:1px solid #dfe4da}.stats strong{display:block;font-size:clamp(15px,4.8vw,20px);line-height:1.2;font-variant-numeric:tabular-nums}.stats small{color:var(--muted);font-size:11px}.board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));aspect-ratio:1;border:2px solid #fff;border-radius:9px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;gap:1px}.cell{height:100%;width:100%;min-width:0;min-height:0;padding:0;border:0;border-radius:0;position:relative;display:grid;place-items:center;font-weight:800;background:var(--bg);font-size:clamp(12px,4.6vw,22px);line-height:1;transform:none!important}.cell img{width:87%;height:87%;object-fit:contain;pointer-events:none;position:absolute;inset:6.5%}.cell img[hidden]{display:none}.cell.mark::before,.cell.mark::after{content:"";position:absolute;left:50%;top:50%;width:65%;height:13%;min-height:3px;border-radius:999px;background:#fffdf8;box-shadow:0 0 0 1px #58766c70,0 1px 2px #58766c35;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg)}.cell.mark::after{transform:translate(-50%,-50%) rotate(-45deg)}.cell.wrong{background:#f5a9a7!important;animation:shake .26s}.cell.flash{outline:3px solid #416b5c;outline-offset:-4px}.cell:focus-visible{z-index:1;outline-offset:-3px}.progress{height:5px;background:#e8ece3;border-radius:8px;overflow:hidden;margin:14px 0 7px}.progress i{display:block;height:100%;background:#6fa68d;transition:width .2s}#message{font-size:12px;min-height:20px;color:#647d71;text-align:center;margin:0 0 10px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#eef1e9;padding:5px;border-radius:14px}.modes .gesture{border:1px solid transparent;background:transparent;font-size:12px;padding:9px 2px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}.modes .gesture:first-child{background:#fff;border-color:#d9e4d9;box-shadow:0 2px 7px #59755e14;color:#315d4e}.modes img{width:25px;height:25px;object-fit:contain}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.actions button{font-size:12px}.footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--muted)}.footer button{font-size:11px;padding:6px 8px;background:transparent}.character{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.character button{width:44px;height:44px;padding:3px;border-radius:50%;background:#e9eae0}.character button.selected{border:2px solid #416b5c;background:#dcebe0}.character img{width:100%;height:100%;object-fit:contain}dialog{width:min(92vw,390px);border:1px solid #d9e2d6;border-radius:24px;background:#fffdf8;color:var(--ink);padding:23px;box-shadow:0 20px 70px #263d3c33}dialog::backdrop{background:#253d3b66}dialog h2{margin:0 0 12px;font-size:22px}dialog p,dialog li{font-size:14px;line-height:1.7}dialog form{margin-top:18px;display:flex;gap:8px;justify-content:flex-end}dialog .primary{background:var(--green);color:white}#resultPhoto{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 10px}#resultTitle,#resultText{text-align:center}#result form{justify-content:center}@keyframes shake{25%{translate:-2px 0}75%{translate:2px 0}}@media(max-width:360px){main{padding:10px 8px}.card{padding:9px}header{margin-bottom:10px}.logo{width:43px;height:43px}h1{font-size:21px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .playerLevel{text-align:center;font-weight:800;color:var(--green);font-size:16px;white-space:nowrap;line-height:1.3}.playerLevel small{display:block;font-size:10px;color:var(--muted)}#tutorial{background:#edf4ec;border:1px solid #d6e5d6;border-radius:12px;padding:10px;margin:0 0 10px;font-size:12px;line-height:1.5}#tutorial[hidden]{display:none}#tutorial button{font-size:11px;padding:4px 8px;margin-top:6px}.cell.tutorialTarget{outline:3px solid #416b5c;outline-offset:-4px;z-index:1} 
@@ -89,9 +89,95 @@
 #result[open],#jdMap[open]{animation:jdCardEnter .23s cubic-bezier(.16,.8,.28,1) both}
 @keyframes jdCardEnter{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.cell.mark::before,.cell.mark::after,#result[open],#jdMap[open]{animation:none!important}}
+/* v1.24: glossy ceramic board and luminous, layered controls. */
+:root{--ink:#2f5148;--muted:#536d64;--line:#bed3c5;--green:#356e59}
+body{
+  background:
+    radial-gradient(ellipse at 10% -8%,#ffffffeb 0%,#e6f5eea6 32%,transparent 58%),
+    radial-gradient(ellipse at 100% 12%,#f8dfebbb 0%,transparent 49%),
+    linear-gradient(155deg,#e5f3ec 0%,#fbf7f0 48%,#eedee7 100%);
+}
+h1{color:#28594b;text-shadow:0 1px 0 #fff,0 3px 6px #3b79651b}
+.logo{background:linear-gradient(150deg,#fff 0%,#f8ffed 37%,#d8eddb 100%);border:1px solid #b9d6c4;box-shadow:inset 0 1px 0 #fff,0 3px 0 #abc7b3,0 7px 15px #315e4930}
+.card{
+  background:linear-gradient(152deg,#fff 0%,#fcfff8 14%,#f6faf0 61%,#eef5e9 100%);
+  border-color:#d0dfcd;
+  box-shadow:inset 0 1px 0 #fff,0 4px 0 #c5d8c5,0 10px 24px #37584b25,0 19px 44px #37584b13;
+}
+button{
+  background:linear-gradient(180deg,#fff 0%,#fcfdf8 47%,#e1ebe0 100%);
+  border-color:#bad0c1;color:var(--ink);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #b5cbb9,0 5px 8px #3556481c;
+}
+button:active:not(.cell){box-shadow:inset 0 2px 5px #37594c30;transform:translateY(2px) scale(.98)}
+button:disabled:not(.cell){box-shadow:inset 0 1px 0 #fff;filter:saturate(.65)}
+.new,dialog .primary{
+  background:linear-gradient(180deg,#79b79a 0%,#4d9577 44%,#316c55 100%);
+  border-color:#35745b;color:white;text-shadow:0 1px 2px #24554091;
+  box-shadow:inset 0 1px 0 #d4f6de99,0 3px 0 #285946,0 5px 10px #29594632;
+}
+#jdDailyLink{
+  background:linear-gradient(178deg,#fffef7 0%,#e8f6e6 47%,#d8ead5 100%);
+  border-color:#bcceaf;box-shadow:inset 0 1px 0 #fff,0 3px 0 #bfd8be,0 5px 11px #3b5c3320;
+}
+.stats{
+  background:linear-gradient(156deg,#dce9d8,#eef5e9 37%,#f8fbf4 80%);
+  border:1px solid #d0e1cf;box-shadow:inset 0 2px 5px #56735a22,0 1px 0 #fff;
+}
+.stats>div+div{border-left:1px solid #d1dfce;box-shadow:-1px 0 0 #fff}
+.stats strong{color:#2b684f;text-shadow:0 1px 0 #fff}
+.stats small{color:#4e6b5d}
+#scoreValue{color:#2c7156}#lives{color:#d15b78;text-shadow:0 1px 0 #fff,0 2px 3px #b44c6b35}
+.playerLevel{text-shadow:0 1px 0 #fff}
+.ruleGuide>div{background:linear-gradient(180deg,#fff 0%,#eff4e9 100%);box-shadow:inset 0 1px 0 #fff,0 2px 0 #dfebd9;border:1px solid #dfebdc}
+.ruleMini{box-shadow:0 2px 3px #47665935}
+.ruleMini i{box-shadow:inset 0 1px 0 #fff7,inset 0 -1px 0 #455c4630}
+.board{
+  background:#fff;border-color:#fff;
+  box-shadow:0 0 0 1px #d0dfcd,0 4px 0 #b7cdbb,0 9px 14px #3a5c4a2e,0 20px 25px #3a5c4a14;
+}
+.cell{
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 22% 4%,#fff9 0%,#fff3 28%,transparent 66%),
+    linear-gradient(156deg,#fff4 0%,#fff2 36%,transparent 42%,#27443a13 76%,#27443a22 100%);
+  box-shadow:inset 0 2px 0 #ffffffe0,inset 1px 0 0 #fff7,inset 0 -3px 0 #27443a38,inset -1px 0 0 #27443a24,inset 0 -5px 7px #27443a17;
+}
+.cell:active:not(.wrong){box-shadow:inset 0 3px 7px #344b4655,inset 0 -1px 0 #ffffffbb;filter:brightness(.98)}
+.cell img:not([hidden]){filter:drop-shadow(0 2px 1px #fff9) drop-shadow(0 4px 3px #264c3d50)}
+.cell.mark::before,.cell.mark::after{background:linear-gradient(180deg,#fff 8%,#fffcf4 52%,#e1e8dd 100%);box-shadow:0 0 0 1px #66897890,0 2px 3px #344b4663}
+.cell.wrong{background-image:linear-gradient(160deg,#fffc 0%,#fff2 33%,#ad464a30 100%)!important;box-shadow:inset 0 1px 0 #fff, inset 0 -3px 0 #8e3d444f}
+.jdRegionLabel{box-shadow:0 1px 2px #344b4629;color:#254e41}
+.progress,.jdMisTrack{background:linear-gradient(180deg,#d2dfd0,#e9f0e5);box-shadow:inset 0 1px 3px #45684c33}
+.progress i,.jdMisTrack span{background:linear-gradient(180deg,#9cd6ad 0%,#57a280 55%,#438369 100%);box-shadow:inset 0 1px 0 #fff7}
+.jdMisCard.done .jdMisTrack span{background:linear-gradient(180deg,#fff1a0,#d29b40)}
+.actions button{background:linear-gradient(180deg,#fff,#f1f8e9 48%,#d9ead4)}
+.modes{background:linear-gradient(180deg,#dee8db,#f3f8ef);box-shadow:inset 0 1px 4px #45634f27}
+.modes .gesture{box-shadow:none}
+.modes .gesture:first-child{background:linear-gradient(180deg,#fff,#f1faf0);box-shadow:0 2px 4px #4269512e}
+#jdRankButton,#jdMissionButton,#collectionButton,#jdMapButton,#jdNumbersToggle{
+ background:linear-gradient(180deg,#fff 0%,#f4fbef 44%,#dcebdd 100%);border-color:#c3dac1;box-shadow:inset 0 1px 0 #fff,0 2px 0 #bed3bf,0 4px 8px #385f4724;
+}
+dialog{
+ background:radial-gradient(ellipse at 50% 0,#fff 0%,transparent 50%),linear-gradient(145deg,#fffdf7,#e9f4e9);
+ border-color:#c2d7c5;box-shadow:inset 0 1px 0 white,0 6px 0 #a8c5b0,0 20px 55px #263d3c55;
+}
+dialog h2{text-shadow:0 1px 0 #fff}
+#result,#result[data-kind="lost"]{box-shadow:inset 0 1px 0 #fff,0 6px 0 #c9c5a4,0 20px 55px #263d3c59}
+#resultPhoto,.colFace img{filter:drop-shadow(0 3px 0 #fff9) drop-shadow(0 7px 7px #3f59473c)}
+.jdResultStats div,.jdMisCard,.jdRankRow,.colRecord,.jdAchCard,.collectionSummary>div,.colFace,.jdStageTile{
+ box-shadow:inset 0 1px 0 #fff,0 2px 0 #c6d6c3,0 4px 9px #3c594b17;
+}
+.jdResultStats div,.jdMisCard,.jdRankRow,.colRecord,.jdAchCard,.collectionSummary>div{background-image:linear-gradient(170deg,#fff7 0%,transparent 45%,#41634d0b 100%)}
+.jdMisCard.done,.jdRankTop0,.jdStageTile.perfect,.colFace.unlocked,.jdResultStats div:first-child{background:linear-gradient(158deg,#fffdf2 0%,#fff1c7 36%,#efd08c 100%);border-color:#dec18a;box-shadow:inset 0 1px 0 #fff,0 2px 0 #d5b777,0 4px 8px #78673922}
+.jdRankTop1{background:linear-gradient(155deg,#fff,#dfe6eb)}
+.jdRankTop2{background:linear-gradient(155deg,#fff8e9,#eac8af)}
+.jdStageTile:disabled{box-shadow:none}
+#jdResultBadge{background:linear-gradient(180deg,#fff7d8,#f4d492);box-shadow:inset 0 1px 0 #fff,0 2px 0 #d3b676}
+@media(prefers-reduced-motion:reduce){button,.cell{transition:none!important}}
+
 </style></head><body><main>
-<header><div class="brand"><img class="logo" id="logo" alt="じろー"><div><h1>JIRO DOKU</h1><p>じろーと楽しむ論理パズル</p><small style="display:block;font-size:10px;color:var(--muted);margin-top:2px">v1.23</small></div></div><button class="icon" id="sound" aria-label="効果音">音 ON</button><button class="icon" id="help">遊び方</button></header>
-<a id="jdDailyLink" href="jiro-doku.html?v=123&amp;daily=1">📅 デイリーチャレンジ</a><div id="jdDailyInfo" hidden></div><section class="card"><div class="top"><div class="level"><div class="stageHead"><label class="label" for="size">ステージ</label><button id="jdMapButton" type="button" aria-haspopup="dialog">マップ ▦</button></div><select id="size"></select></div><div class="playerLevel"><small>じぶんのレベル</small><span id="playerLevel">Lv.1</span></div><button class="new" id="new">次へ</button></div>
+<header><div class="brand"><img class="logo" id="logo" alt="じろー"><div><h1>JIRO DOKU</h1><p>じろーと楽しむ論理パズル</p><small style="display:block;font-size:10px;color:var(--muted);margin-top:2px">v1.24</small></div></div><button class="icon" id="sound" aria-label="効果音">音 ON</button><button class="icon" id="help">遊び方</button></header>
+<a id="jdDailyLink" href="jiro-doku.html?v=124&amp;daily=1">📅 デイリーチャレンジ</a><div id="jdDailyInfo" hidden></div><section class="card"><div class="top"><div class="level"><div class="stageHead"><label class="label" for="size">ステージ</label><button id="jdMapButton" type="button" aria-haspopup="dialog">マップ ▦</button></div><select id="size"></select></div><div class="playerLevel"><small>じぶんのレベル</small><span id="playerLevel">Lv.1</span></div><button class="new" id="new">次へ</button></div>
 <div class="stats"><div><strong id="scoreValue">0</strong><small id="jdScoreLabel">総スコア</small></div><div><strong id="count">0 / 6</strong><small>見つけた数</small></div><div><strong id="lives">♡♡♡</strong><small>残りライフ</small></div><div><strong id="timer">00:00</strong><small>タイム</small></div></div>
 <p id="stageScore">今回 0点 ／ ステージ最高 0点</p><div class="ruleGuide" aria-label="パズルのルール"><div><span class="ruleMini area" aria-hidden="true"><i>×</i><i>×</i><i>×</i><i>×</i><i>●</i><i class="empty"></i><i>×</i><i class="empty"></i><i class="empty"></i></span><span>同じ色に<br>1人ずつ</span></div><div><span class="ruleMini line" aria-hidden="true"><i class="empty"></i><i>×</i><i class="empty"></i><i>×</i><i>●</i><i>×</i><i class="empty"></i><i>×</i><i class="empty"></i></span><span>縦・横に<br>1人ずつ</span></div><div><span class="ruleMini near" aria-hidden="true"><i>×</i><i>×</i><i>×</i><i>×</i><i>●</i><i>×</i><i>×</i><i>×</i><i>×</i></span><span>上下左右・斜め<br>隣り合わない</span></div></div><div id="tutorial" hidden><strong id="tutorialTitle"></strong><div id="tutorialText"></div><button id="skipTutorial">スキップ</button></div><div class="boardWrap"><div class="board" id="board" aria-label="パズル盤面"></div><div id="scoreLayer" aria-hidden="true"></div><div id="clearBanner" class="clearBanner" role="status" hidden><div id="clearParticles" aria-hidden="true"></div><div id="clearWords" class="clearWords"></div></div></div><div class="progress"><i id="progress"></i></div><p id="message" role="status">各色のエリアに1人ずつ配置しよう。</p>
 <div class="actions"><button id="randomItem" aria-label="ランダム正解アイテム">🎁 ランダム <span id="randomCount">3</span></button><button id="hint">ヒント <span id="hintCount">3</span></button><button id="reset">やり直す</button></div><p id="itemProgress" aria-live="polite">次のアイテム追加まで 5,000点</p>
@@ -494,7 +580,7 @@ document.addEventListener('pointerdown',e=>{if(!board.contains(e.target))lastTap
 document.addEventListener('click',e=>{if(!board.contains(e.target))lastTap=null},true);
 
 $('jdMapButton').onclick=jdMapOpen;$('jdMapPrev').onclick=()=>{jdMapPage--;jdMapRender()};$('jdMapNext').onclick=()=>{jdMapPage++;jdMapRender()};$('jdNumbersToggle').onclick=jdNumbersToggle;jdNumbersRender();$('jdMissionButton').onclick=jdMissionOpen;$('jdRankButton').onclick=jdOpenRank;$('jdRankSize').onchange=jdRenderRank;$('jdRankSort').onchange=jdRenderRank;$('collectionButton').onclick=openCollection;$('colNewer').onclick=()=>{collectionPage--;renderCollection()};$('colOlder').onclick=()=>{collectionPage++;renderCollection()};$('new').onclick=()=>askNew(state.stage+1);$('skipTutorial').onclick=()=>{campaign.tutorialDone=true;state.tutorialStep=0;save();render()};$('size').onchange=()=>askNew(+$('size').value);$('hint').onclick=hint;$('randomItem').onclick=randomCorrect;$('reset').onclick=()=>{if(confirm('同じ問題を最初からやり直しますか？'))reset()};$('sound').onclick=()=>{state.mute=!state.mute;save();render();sound()};$('help').onclick=()=>$('rules').showModal();$('next').onclick=()=>{$('result').close();make(state.stage+1)};$('retry').onclick=()=>{$('result').close();reset()};
-if(dailyMode){document.body.classList.add('jdDaily');$('jdScoreLabel').textContent='今日の最高';$('rules').querySelectorAll('p')[2].textContent='ヒントとランダムアイテムは各3個。やり直すと各3個に戻ります。通常モードのアイテムには影響しません。';$('rules').querySelectorAll('p')[3].textContent='今日の最高スコアとクリア記録は当日中保存されます。日本時間の午前0時に新しい問題へ切り替わります。';$('jdDailyLink').href='jiro-doku.html?v=123';$('jdDailyLink').textContent='← 通常モード';$('jdDailyInfo').hidden=false;}state=read();if(state){if(dailyMode)jdSyncDailyRank();if(jdCheckAchievements())save();lastSavedSecond=state.seconds;render();if(state.status!=='playing')finish(state.status==='won',true);else say('前回の続きから再開しました。')}else make(1);
+if(dailyMode){document.body.classList.add('jdDaily');$('jdScoreLabel').textContent='今日の最高';$('rules').querySelectorAll('p')[2].textContent='ヒントとランダムアイテムは各3個。やり直すと各3個に戻ります。通常モードのアイテムには影響しません。';$('rules').querySelectorAll('p')[3].textContent='今日の最高スコアとクリア記録は当日中保存されます。日本時間の午前0時に新しい問題へ切り替わります。';$('jdDailyLink').href='jiro-doku.html?v=124';$('jdDailyLink').textContent='← 通常モード';$('jdDailyInfo').hidden=false;}state=read();if(state){if(dailyMode)jdSyncDailyRank();if(jdCheckAchievements())save();lastSavedSecond=state.seconds;render();if(state.status!=='playing')finish(state.status==='won',true);else say('前回の続きから再開しました。')}else make(1);
 function tick(){let now=Date.now();if(state.status==='playing'&&!document.hidden&&!document.querySelector('dialog[open]')){let d=Math.floor((now-lastTick)/1000);if(d>0){state.seconds+=Math.min(d,3);lastTick+=d*1000;clock();if(state.seconds-lastSavedSecond>=5)save()}}else lastTick=now}
 setInterval(tick,250);document.addEventListener('visibilitychange',()=>{lastTick=Date.now();save()});window.addEventListener('pagehide',()=>{tick();save()});
 </script></body></html>
