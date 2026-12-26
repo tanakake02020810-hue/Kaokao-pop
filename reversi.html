@@ -76,8 +76,17 @@ body.face-mode .front.black::after,body.face-mode .back.black::after,body.face-m
 body.face-mode .front.white::after,body.face-mode .back.white::after,body.face-mode .mini.white::after{background-size:112% auto}
 .theme-icon .tj,.theme-icon .tu{background-color:transparent;box-shadow:none;border-radius:0;filter:drop-shadow(0 1px 1px #24433b70);background-size:110% auto}
 body.face-mode .sig:before,body.face-mode .sig:after{background-color:transparent;border-radius:0;box-shadow:none;filter:drop-shadow(0 1px 1px #10352a90);background-size:110% auto}
+
+/* Uni: white silhouette stroke matching Jiro's existing cutout outline.
+   No circular backing, no changes to photo bytes or the classic stones. */
+body.face-mode .front.white::after,body.face-mode .back.white::after,body.face-mode .mini.white::after{
+ filter:drop-shadow(.65px 0 0 #fff) drop-shadow(-.65px 0 0 #fff) drop-shadow(0 .65px 0 #fff) drop-shadow(0 -.65px 0 #fff) drop-shadow(0 1.5px 1.1px #07382f9c);
+}
+.theme-icon .tu,body.face-mode .sig:after{
+ filter:drop-shadow(.45px 0 0 #fff) drop-shadow(-.45px 0 0 #fff) drop-shadow(0 .45px 0 #fff) drop-shadow(0 -.45px 0 #fff) drop-shadow(0 1px 1px #24433b70);
+}
 </style></head>
-<body><main><header><div class="brand"><span class="sig" aria-hidden="true"></span><div><h1>REVERSI</h1><div class="subtitle">CLASSIC BOARD GAME · v1.02</div></div></div><button class="ghost" id="help">遊び方</button></header>
+<body><main><header><div class="brand"><span class="sig" aria-hidden="true"></span><div><h1>REVERSI</h1><div class="subtitle">CLASSIC BOARD GAME · v1.03</div></div></div><button class="ghost" id="help">遊び方</button></header>
 <div class="theme-switch" role="group" aria-label="リバーシのモード"><button id="classicTheme" type="button" aria-pressed="true"><span class="theme-icon" aria-hidden="true"><i class="tb"></i><i class="tw"></i></span>通常リバーシ</button><button id="faceTheme" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"><i class="tj"></i><i class="tu"></i></span>顔リバーシ</button></div>
 <section class="panel"><div class="match"><span class="pill" id="modeLabel">CPU対戦 · ふつう</span><span class="chip" id="movesLabel">残り 60 マス</span></div>
 <div class="scoreboard"><div class="score" id="blackScore"><span class="mini black"></span><div class="who"><span id="blackTitle">黒</span><small id="blackName">あなた</small></div><strong id="blackCount">2</strong></div><div class="score" id="whiteScore"><span class="mini white"></span><div class="who"><span id="whiteTitle">白</span><small id="whiteName">CPU</small></div><strong id="whiteCount">2</strong></div></div><div class="bar" aria-hidden="true"><i class="b" id="blackBar"></i><i class="w" id="whiteBar"></i></div>
