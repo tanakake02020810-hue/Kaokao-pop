@@ -76,7 +76,7 @@ body[data-kp-layout="premium"] header #score,body[data-kp-layout="premium"] head
 #kpShakeTime button:active{transform:translateY(1px)}
 #kpShakeTime button:disabled{opacity:.55}
 #kpShakeTime .kpShakeTitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
-</style><div id="kpScreens"><section id="kpStart"><div id="kpFaces"></div><h2>KAO POP</h2><small>かおかお合体ゲーム</small><p>同じ顔を合体させて、大きな顔を目指そう！</p><p>BEST SCORE <b id="kpStartBest">0</b></p><p id="kpTitleLine" class="kpTitleLine">称号：かおかお見習い</p><button id="kpPlay">▶ PLAY</button><button id="kpContinue" class="kpSecondary" hidden>つづきから</button><a id="kpDailyLink" class="kpDailyLink" href="kao-pop.html?v=225&amp;daily=1">📅 デイリーチャレンジ</a><p id="kpDailyStart" class="kpDailyLine" hidden></p><div class="kpSetupInvite"><button id="kpFaceSetup" class="kpSecondary" type="button">📷 顔写真の初期設定</button><p id="kpFaceStatus">11人の顔を登録して遊べます（初期キャラでも遊べます）</p></div><div class="kpMenu"><button id="kpAlbum" class="kpSecondary">キャラクター図鑑</button><button id="kpHistory" class="kpSecondary">プレイ履歴</button><button id="kpOptions" class="kpSecondary">設定</button><button id="kpAchievements" class="kpSecondary">🏅 実績・称号</button></div><button id="kpMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッション</button><p id="kpMissionStart" class="kpMissionLine" aria-live="polite"></p><button id="kpRankButton" class="kpSecondary" type="button">🏆 ランキング</button><p id="kpSaveNotice" aria-live="polite"></p><p>ver.2.25</p><a href="./" style="display:block;margin:12px 0 0;color:inherit;font-size:14px;font-weight:800">← ゲーム選択</a></section><section id="kpResult" hidden><small>✦ GAME RESULT ✦</small><h2 style="font-size:38px">RESULT</h2><small>今回のスコア</small><b id="kpScore">0</b><div id="kpRecord"></div><p id="kpDailyResult" class="kpDailyLine" hidden></p><div id="kpStats"><div>最高記録<b id="kpBest">0</b></div><div>最大コンボ<b id="kpCombo">0</b></div></div><small>到達キャラクター</small><img id="kpReached" alt=""><b id="kpLevel"></b><div id="kpRemoved" style="margin:10px 0"></div><p id="kpMissionResult" class="kpMissionLine" aria-live="polite"></p><button id="kpResultMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッションを見る</button><button id="kpRetry">もう一度遊ぶ</button><button class="kpSecondary" id="kpHome">タイトルへ</button></section><section id="kpExtra" hidden><h2 id="kpExtraTitle" style="font-size:30px"></h2><div id="kpExtraBody"></div><button id="kpBack" class="kpSecondary">戻る</button></section></div><main><h1>KAO POP</h1><small>かおかお合体ゲーム · ver.2.25</small><header><div>スコア<b id="score">0</b></div><div>ベスト<b id="best">0</b></div><div>つぎの顔<b id="next"></b></div></header><div id="kpDailyPlay" class="kpDailyLine" hidden></div><div id="comboHud" aria-live="polite"></div><canvas id="c" width="360" height="500"></canvas><div id="kpItems" style="display:flex;gap:4px;margin:6px 0;flex-wrap:wrap"><button id="itBomb">💣 ボム</button><button id="itShuffle">🔀 シャッフル</button><button id="itUndo">↶ リターン</button><button id="itUp">⬆ 進化</button></div><small id="itHint" aria-live="polite"></small><nav><button id="left" style="display:none">◀</button><button id="drop" style="display:none">落とす！</button><button id="right" style="display:none">▶</button><button id="reset">↻</button><button id="sound">♪</button></nav><button id="kpPause">中断してタイトルへ</button><label id="kpLayoutQuick">レイアウト <select id="kpLayoutPlay" aria-label="ゲーム画面のレイアウト"></select></label><p>指で左右に動かして、離すと落下！</p><div id="kpChainTitle"><span>しんかの順番</span><span id="kpLevelNow">到達 Lv. — / 11</span></div><div id="chain"></div><details><summary>顔写真の変更</summary><div id="settings"></div></details></main><script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</style><div id="kpScreens"><section id="kpStart"><div id="kpFaces"></div><h2>KAO POP</h2><small>かおかお合体ゲーム</small><p>同じ顔を合体させて、大きな顔を目指そう！</p><p>BEST SCORE <b id="kpStartBest">0</b></p><p id="kpTitleLine" class="kpTitleLine">称号：かおかお見習い</p><button id="kpPlay">▶ PLAY</button><button id="kpContinue" class="kpSecondary" hidden>つづきから</button><a id="kpDailyLink" class="kpDailyLink" href="kao-pop.html?v=226&amp;daily=1">📅 デイリーチャレンジ</a><p id="kpDailyStart" class="kpDailyLine" hidden></p><div class="kpSetupInvite"><button id="kpFaceSetup" class="kpSecondary" type="button">📷 顔写真の初期設定</button><p id="kpFaceStatus">11人の顔を登録して遊べます（初期キャラでも遊べます）</p></div><div class="kpMenu"><button id="kpAlbum" class="kpSecondary">キャラクター図鑑</button><button id="kpHistory" class="kpSecondary">プレイ履歴</button><button id="kpOptions" class="kpSecondary">設定</button><button id="kpAchievements" class="kpSecondary">🏅 実績・称号</button></div><button id="kpMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッション</button><p id="kpMissionStart" class="kpMissionLine" aria-live="polite"></p><button id="kpRankButton" class="kpSecondary" type="button">🏆 ランキング</button><p id="kpSaveNotice" aria-live="polite"></p><p>ver.2.26</p><a href="./" style="display:block;margin:12px 0 0;color:inherit;font-size:14px;font-weight:800">← ゲーム選択</a></section><section id="kpResult" hidden><small>✦ GAME RESULT ✦</small><h2 style="font-size:38px">RESULT</h2><small>今回のスコア</small><b id="kpScore">0</b><div id="kpRecord"></div><p id="kpDailyResult" class="kpDailyLine" hidden></p><div id="kpStats"><div>最高記録<b id="kpBest">0</b></div><div>最大コンボ<b id="kpCombo">0</b></div></div><small>到達キャラクター</small><img id="kpReached" alt=""><b id="kpLevel"></b><div id="kpRemoved" style="margin:10px 0"></div><p id="kpMissionResult" class="kpMissionLine" aria-live="polite"></p><button id="kpResultMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッションを見る</button><button id="kpRetry">もう一度遊ぶ</button><button class="kpSecondary" id="kpHome">タイトルへ</button></section><section id="kpExtra" hidden><h2 id="kpExtraTitle" style="font-size:30px"></h2><div id="kpExtraBody"></div><button id="kpBack" class="kpSecondary">戻る</button></section></div><main><h1>KAO POP</h1><small>かおかお合体ゲーム · ver.2.26</small><header><div>スコア<b id="score">0</b></div><div>ベスト<b id="best">0</b></div><div>つぎの顔<b id="next"></b></div></header><div id="kpDailyPlay" class="kpDailyLine" hidden></div><div id="comboHud" aria-live="polite"></div><canvas id="c" width="360" height="500"></canvas><div id="kpItems" style="display:flex;gap:4px;margin:6px 0;flex-wrap:wrap"><button id="itBomb">💣 ボム</button><button id="itShuffle">🔀 シャッフル</button><button id="itUndo">↶ リターン</button><button id="itUp">⬆ 進化</button></div><small id="itHint" aria-live="polite"></small><nav><button id="left" style="display:none">◀</button><button id="drop" style="display:none">落とす！</button><button id="right" style="display:none">▶</button><button id="reset">↻</button><button id="sound">♪</button></nav><button id="kpPause">中断してタイトルへ</button><label id="kpLayoutQuick">レイアウト <select id="kpLayoutPlay" aria-label="ゲーム画面のレイアウト"></select></label><p>指で左右に動かして、離すと落下！</p><div id="kpChainTitle"><span>しんかの順番</span><span id="kpLevelNow">到達 Lv. — / 11</span></div><div id="chain"></div><details><summary>顔写真の変更</summary><div id="settings"></div></details></main><script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
 const dailyMode=new URLSearchParams(location.search).get('daily')==='1';
 const dailyDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -146,67 +146,78 @@ function restoreTurn(d){for(const b of [...balls])remove(b);queue=[];fx=[];texts
 // Five-second, bounded physics shake. Tap fallback works on desktops, permission denial, or unsupported sensors.
 function kpShakePlacePanel(){const el=$('kpShakeTime'),r=c.getBoundingClientRect();if(!el)return;const w=Math.max(1,Math.min(r.width-14,380));el.style.left=(r.left+(r.width-w)/2)+'px';el.style.top=(r.top+Math.max(4,r.height*.018))+'px';el.style.width=w+'px'}
 function kpShakeShowPanel(run){
- let el=$('kpShakeTime');if(!el){el=document.createElement('div');el.id='kpShakeTime';el.innerHTML='<span class="kpShakeTitle"><strong>📱 シャカシャカタイム！</strong><small id="kpShakeMessage">センサーを確認中…</small></span><b id="kpShakeSeconds" role="status" aria-live="polite">5</b><button id="kpShakeTap" type="button">タップで振る</button>';document.body.append(el)}
- el.hidden=false;kpShakePlacePanel();$('kpShakeSeconds').textContent='5';$('kpShakeMessage').textContent='センサーを確認中…';$('kpShakeTap').disabled=false;
- $('kpShakeTap').onclick=()=>{if(kpShakeRun!==run)return;if(run.phase==='pending'){kpStartShake(run,false);return}const now=performance.now();if(now-run.lastManual<100||now>=run.end)return;run.lastManual=now;kpShakeImpulse(run,0,1,.9)};
+ let el=$('kpShakeTime');if(!el){el=document.createElement('div');el.id='kpShakeTime';el.innerHTML='<span class="kpShakeTitle"><strong>📱 シャカシャカタイム！</strong><small id="kpShakeMessage">センサーを確認中…</small></span><b id="kpShakeSeconds" role="status" aria-live="polite">5</b><button id="kpShakeTap" type="button">混ぜる</button><button id="kpShakeCancel" type="button" aria-label="キャンセル">×</button>';document.body.append(el)}
+ el.hidden=false;kpShakePlacePanel();$('kpShakeSeconds').textContent='5';$('kpShakeMessage').textContent='センサーを確認中…';$('kpShakeTap').disabled=false;$('kpShakeCancel').hidden=false;$('kpShakeCancel').onclick=()=>{if(kpShakeRun===run&&run.phase!=='active')kpFinishShake(false)};
+ $('kpShakeTap').onclick=()=>{if(kpShakeRun!==run)return;const now=performance.now();if(run.phase==='pending')kpReadyShake(run,false);if(run.phase==='ready')kpStartShake(run);if(run.phase!=='active'||now-run.lastManual<160||now>=run.end)return;run.lastManual=now;kpShakeImpulse(run,0,0,1.2)};
  window.addEventListener('resize',kpShakePlacePanel);window.addEventListener('scroll',kpShakePlacePanel,{passive:true});
 }
 function kpShakeClamp(b){
  const dx=clamp(0,L+1-b.bounds.min.x,U-1-b.bounds.max.x),dy=clamp(0,6-b.bounds.min.y,H-1-b.bounds.max.y);
- const vx=clamp(b.velocity.x,-9,9),vy=clamp(b.velocity.y,-8,9);
+ const vx=clamp(b.velocity.x,-17,17),vy=clamp(b.velocity.y,-19,16);
  if(dx||dy){Body.setPosition(b,{x:b.position.x+dx,y:b.position.y+dy});b.p.view=null}
- Body.setVelocity(b,{x:dx&&Math.sign(vx)!==Math.sign(dx)?-vx*.22:vx,y:dy&&Math.sign(vy)!==Math.sign(dy)?-vy*.18:vy});
- Body.setAngularVelocity(b,clamp(b.angularVelocity,-.19,.19));
+ if(dx||dy||vx!==b.velocity.x||vy!==b.velocity.y)Body.setVelocity(b,{x:dx&&Math.sign(vx)!==Math.sign(dx)?-vx*.48:vx,y:dy&&Math.sign(vy)!==Math.sign(dy)?-vy*.40:vy});
+ if(Math.abs(b.angularVelocity)>.32)Body.setAngularVelocity(b,clamp(b.angularVelocity,-.32,.32));
 }
 function kpShakeImpulse(run,ax,ay,strength){
- if(kpShakeRun!==run||run.phase!=='active')return;
- const now=performance.now();if(now>=run.end)return;
- const direction=run.pulses++%2?-1:1,amount=clamp(strength,.35,1.25);
- for(const b of balls){
-  const v=visualCenter(b),side=Math.abs(ax)>.6?Math.sign(ax)*-1:direction;
-  const vx=b.velocity.x*.45+side*(2.2+2.2*amount)+(Math.random()-.5)*5.5+(180-v.x)*.006;
-  // Always add a small upward kick to loosen a pile, but never allow unbounded throws.
-  const vy=b.velocity.y*.30-(3+2.3*amount)+clamp(ay,-6,6)*.11+(Math.random()-.5)*2;
-  Body.setVelocity(b,{x:clamp(vx,-9,9),y:clamp(vy,-8,9)});
-  Body.setAngularVelocity(b,clamp(b.angularVelocity*.35+((Math.random()-.5)*.12+side*.025)*amount,-.19,.19));
+ if(kpShakeRun!==run||run.phase!=='active'||performance.now()>=run.end)return;
+ const amount=clamp(strength,.45,1.35);
+ // Opposed, individually varied impulses loosen packed layers instead of throwing the pile as one mass.
+ const order=[...balls].sort((a,b)=>visualCenter(a).x-visualCenter(b).x);
+ const phase=run.pulses++%2?1:-1;
+ for(let i=0;i<order.length;i++){
+  const b=order[i],v=visualCenter(b),side=(i%2?1:-1)*phase;
+  // Bottom faces get stronger lift; alternating directions and spins encourage real crossing and turnover.
+  const lift=clamp((v.y-110)/(H-110),0,1);
+  const inward=(180-v.x)*.016;
+  const vx=b.velocity.x*.16+side*(6.5+5*amount+Math.random()*4)+inward-clamp(ax,-10,10)*.16;
+  const vy=b.velocity.y*.12-(3+13*lift)*amount*(.60+Math.random()*.60)+(1-lift)*((i%3===0)?8:-3)+clamp(ay,-10,10)*.10;
+  if(!run.materials.has(b))run.materials.set(b,{friction:b.friction,frictionStatic:b.frictionStatic,restitution:b.restitution});
+  b.friction=.045;b.frictionStatic=.08;b.restitution=.48;
+  Body.setVelocity(b,{x:clamp(vx,-17,17),y:clamp(vy,-19,16)});
+  Body.setAngularVelocity(b,clamp(b.angularVelocity*.18+side*(.10+Math.random()*.15),-.32,.32));
  }
- run.lastPulse=now;shake=Math.max(shake,3.5*amount);
+ $('kpShakeMessage').textContent='振る・混ぜるボタンで攪拌！';
 }
 function kpShakeMotion(run,e){
- if(kpShakeRun!==run||run.phase!=='active')return;
- const now=performance.now();if(now>=run.end)return;
+ if(kpShakeRun!==run||!['ready','active'].includes(run.phase))return;
+ const now=performance.now();if(run.phase==='active'&&now>=run.end)return;
  const vector=a=>a&&[a.x,a.y,a.z].some(Number.isFinite)?[a.x,a.y,a.z].map(v=>Number.isFinite(v)?v:0):null;
  let a=vector(e.acceleration);
  if(!a){const raw=vector(e.accelerationIncludingGravity);if(!raw)return;
-  if(!run.gravity){run.gravity=raw;return}
-  run.gravity=run.gravity.map((v,i)=>v*.86+raw[i]*.14);a=raw.map((v,i)=>v-run.gravity[i]);
+  const previous=run.gravity;run.gravity=raw;if(!previous)return;
+  a=raw.map((v,i)=>v-previous[i]);
  }
  const m=Math.hypot(...a);
- if(m<1.6||now-run.lastMotion<140)return;
- run.lastMotion=now;run.sensorHit=true;kpShakeImpulse(run,a[0],a[1],clamp(m/5,.45,1.25));
- $('kpShakeMessage').textContent='振ると顔が転がるよ！';
+ if(m<1.8||now-run.lastMotion<180||now-run.lastManual<180)return;
+ run.lastMotion=now;if(run.phase==='ready')kpStartShake(run);
+ kpShakeImpulse(run,a[0],a[1],clamp(m/5,.60,1.35));
 }
 function kpFinishShake(save=true){
  const run=kpShakeRun;if(!run)return;
  kpShakeRun=null;clearTimeout(run.wait);clearTimeout(run.timer);
  if(run.listener)window.removeEventListener('devicemotion',run.listener);
  window.removeEventListener('resize',kpShakePlacePanel);window.removeEventListener('scroll',kpShakePlacePanel);
- const el=$('kpShakeTime');if(el){el.hidden=true;$('kpShakeTap').onclick=null}
+ const el=$('kpShakeTime');if(el){el.hidden=true;$('kpShakeTap').onclick=null;$('kpShakeCancel').onclick=null}
  if(run.phase==='active'){
   const now=performance.now();
+  for(const [b,old] of run.materials)Object.assign(b,old);
   for(const b of balls){kpShakeClamp(b);Body.setVelocity(b,{x:b.velocity.x*.25,y:Math.max(0,b.velocity.y)*.35});Body.setAngularVelocity(b,b.angularVelocity*.3);b.p.born=now;b.p.view=null}
   queue=[];danger=0;last=now;tone(650,.07,.13,1.4);ui();
  }
  itemMode='';itemUI();
  if(save&&run.phase==='active')kpStore();
 }
-function kpStartShake(run,sensor){
- if(kpShakeRun!==run||run.phase!=='pending'||kpMode!=='play'||over||!itemUses.shuffle||balls.length<2){if(kpShakeRun===run)kpFinishShake(false);return}
- clearTimeout(run.wait);run.phase='active';const now=performance.now();run.start=now;run.end=now+KP_SHAKE_MS;run.lastPulse=now;run.lastManual=-Infinity;run.lastMotion=now-150;run.pulses=0;run.sensorHit=false;
- itemUses.shuffle--;undoState=null;danger=0;queue=[];kpStore();itemUI(); // commit one use immediately, before any physics or event can alter the pile
- $('kpShakeMessage').textContent=sensor?'スマホを振ろう！ タップもOK':'自動シャッフル中・タップもOK';
+function kpReadyShake(run,sensor){
+ if(kpShakeRun!==run||run.phase!=='pending'||kpMode!=='play'||over||!itemUses.shuffle||balls.length<2){if(kpShakeRun===run&&run.phase==='pending')kpFinishShake(false);return}
+ clearTimeout(run.wait);run.phase='ready';run.lastMotion=-Infinity;run.lastManual=-Infinity;
+ $('kpShakeMessage').textContent=sensor?'スマホを振るかボタンを押してね':'混ぜるボタンを押してね';
  if(sensor){run.listener=e=>kpShakeMotion(run,e);window.addEventListener('devicemotion',run.listener,{passive:true})}
- kpShakeImpulse(run,0,0,.65);
+}
+function kpStartShake(run){
+ if(kpShakeRun!==run||run.phase!=='ready')return;
+ run.phase='active';const now=performance.now();run.start=now;run.end=now+KP_SHAKE_MS;run.pulses=0;run.materials=new Map();
+ itemUses.shuffle--;undoState=null;danger=0;queue=[];kpStore();itemUI();
+ $('kpShakeCancel').hidden=true;
  tone(380,.055,.12,1.45);run.timer=setTimeout(()=>{if(kpShakeRun===run)kpFinishShake()},KP_SHAKE_MS);
 }
 function kpBeginShake(){
@@ -215,20 +226,16 @@ function kpBeginShake(){
  const D=window.DeviceMotionEvent;
  // Permission is requested synchronously in the item's own click handler, as required on iOS.
  if(window.isSecureContext&&D&&typeof D.requestPermission==='function'){
-  let p;try{p=D.requestPermission()}catch{kpStartShake(run,false);return}
-  run.wait=setTimeout(()=>kpStartShake(run,false),7000);
-  Promise.resolve(p).then(v=>kpStartShake(run,v==='granted'),()=>kpStartShake(run,false));
- }else kpStartShake(run,!!(window.isSecureContext&&D));
+  let p;try{p=D.requestPermission()}catch{kpReadyShake(run,false);return}
+  run.wait=setTimeout(()=>kpReadyShake(run,false),7000);
+  Promise.resolve(p).then(v=>kpReadyShake(run,v==='granted'),()=>kpReadyShake(run,false));
+ }else kpReadyShake(run,!!(window.isSecureContext&&D));
 }
 function kpUpdateShake(now){
  const run=kpShakeRun;if(!run||run.phase!=='active')return;
  if(now>=run.end){kpFinishShake();return}
  const remaining=String(Math.max(1,Math.ceil((run.end-now)/1000)));if($('kpShakeSeconds').textContent!==remaining)$('kpShakeSeconds').textContent=remaining;
- // Sensor absent or motion insufficient: still give a genuine shuffle, with no extra item charge.
- if(now-run.lastPulse>570){
-  if(!run.sensorHit||now-run.lastMotion>650)$('kpShakeMessage').textContent='自動シャッフル・タップもOK';
-  kpShakeImpulse(run,0,0,.65);
- }
+
 }
 
 function itemSpectacle(kind,v,t){const rect=c.getBoundingClientRect(),layer=document.createElement('div'),up=kind==='up',x=v?rect.left+v.x*rect.width/360:rect.left+rect.width/2,y=v?rect.top+v.y*rect.height/500:rect.top+rect.height/2;layer.className='kpBombImpact';Object.assign(layer.style,{position:'fixed',inset:'0',pointerEvents:'none',overflow:'hidden',zIndex:'9998'});document.body.append(layer);const glow=document.createElement('div');Object.assign(glow.style,{position:'absolute',left:x+'px',top:y+'px',width:'min(90vw,420px)',height:'min(90vw,420px)',borderRadius:'50%',background:up?'radial-gradient(circle,#fff9,#ffcf5277,transparent 72%)':'radial-gradient(circle,#c4edff88,#7954ed77,transparent 72%)'});layer.append(glow);glow.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(-50%,-50%) scale(1.4)',opacity:1,offset:.4},{transform:'translate(-50%,-50%) scale(2)',opacity:0}],{duration:1350,fill:'forwards'});const center=up?pics[t].cloneNode():document.createElement('div');if(!up)center.textContent='◷';Object.assign(center.style,{position:'absolute',left:x+'px',top:y+'px',width:'150px',height:'150px',objectFit:'contain',fontSize:'140px',lineHeight:'150px',color:'#d5efff',textShadow:'0 0 18px #7050ff',filter:up?'drop-shadow(0 0 15px gold)':'none'});layer.append(center);center.animate(up?[{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(-50%,-50%) scale(1.35)',opacity:1,offset:.45},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.75},{transform:'translate(-50%,-50%) scale(.65)',opacity:0}]:[{transform:'translate(-50%,-50%) rotate(0deg) scale(.5)',opacity:0},{transform:'translate(-50%,-50%) rotate(-360deg) scale(1.2)',opacity:1,offset:.5},{transform:'translate(-50%,-50%) rotate(-720deg) scale(.7)',opacity:0}],{duration:1350,fill:'forwards'});for(let i=0;i<36;i++){const p=document.createElement('div'),a=i*Math.PI*2/36,d=65+Math.random()*140;p.textContent=up?'✦':'✧';Object.assign(p.style,{position:'absolute',left:x+'px',top:y+'px',color:up?['#fff','#ffcf43','#ff9e28'][i%3]:['#fff','#a5e9ff','#aa91ff'][i%3],fontSize:(12+Math.random()*15)+'px',textShadow:'0 0 8px currentColor'});layer.append(p);const outer='translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) rotate(180deg)';p.animate(up?[{transform:'translate(0,0)',opacity:1},{transform:outer,opacity:0}]:[{transform:outer,opacity:0},{transform:outer,opacity:1,offset:.2},{transform:'translate(0,0) rotate(-180deg)',opacity:0}],{duration:1100+Math.random()*200,fill:'forwards'})}if(up){const beam=document.createElement('div');Object.assign(beam.style,{position:'absolute',left:x+'px',top:'0',bottom:'0',width:'90px',background:'linear-gradient(90deg,transparent,#fff8,#ffdc69aa,#fff8,transparent)'});layer.prepend(beam);beam.animate([{transform:'translateX(-50%) scaleX(.05)',opacity:0},{transform:'translateX(-50%) scaleX(1)',opacity:1,offset:.35},{transform:'translateX(-50%) scaleX(.1)',opacity:0}],{duration:1050,fill:'forwards'})}tone(up?440:740,.13,.5,up?2:.35);setTimeout(()=>{if(layer.isConnected)tone(up?880:260,.1,.35,up?1.5:.6)},450);setTimeout(()=>layer.remove(),1400)}
@@ -377,7 +384,7 @@ const col=colors[Math.min(t,10)];fx.push({ring:1,x:px,y:py,r:R[Math.min(t,10)],l
 for(let z=0;z<10+t*2;z++){const q=Math.random()*7,sp=1+Math.random()*(2+t*.3);fx.push({x:px,y:py,vx:Math.cos(q)*sp,vy:Math.sin(q)*sp-1,r:2+Math.random()*3,life:1,col})}
 texts.push({x:px,y:py,s:'+'+pt,combo,start:now,t});if(texts.length>24)texts.splice(0,texts.length-24);
 kpCheckAchievements(true,t===11);if(t>=5)shake=t*.9;mergeSfx(t,combo);if(kpPrefs.vibrate)navigator.vibrate?.(t>=5?40:12);ui()}queue=[]}
-function step(){if(kpShakeRun?.phase==='pending')return;kpUpdateShake(performance.now());for(const b of balls){const v=visualCenter(b);b.p.view={x:v.x,y:v.y,a:b.angle}}Engine.update(engine,1000/120);merge();if(kpShaking()){for(const b of balls)kpShakeClamp(b);danger=0;return}const now=performance.now(),risk=balls.some(b=>b.bounds.min.y<LINE&&now-b.p.born>1500&&b.speed<.8);danger=risk?danger+1:Math.max(0,danger-3);if(danger>300){over=true;tone(200,.1,.6,.4);kpFinish()}}
+function step(){if(kpShakeLocked()&&!kpShaking())return;kpUpdateShake(performance.now());for(const b of balls){const v=visualCenter(b);b.p.view={x:v.x,y:v.y,a:b.angle}}Engine.update(engine,1000/120);merge();if(kpShaking()){for(const b of balls)kpShakeClamp(b);danger=0;return}const now=performance.now(),risk=balls.some(b=>b.bounds.min.y<LINE&&now-b.p.born>1500&&b.speed<.8);danger=risk?danger+1:Math.max(0,danger-3);if(danger>300){over=true;tone(200,.1,.6,.4);kpFinish()}}
 const kpSprites=new WeakMap(),KP_SPRITE_PAD=8;
 function kpSprite(im,r){const src=im.src,cached=kpSprites.get(im);if(cached?.src===src&&cached.r===r)return cached;const pad=KP_SPRITE_PAD,s=r*2+pad*2,cv=document.createElement('canvas');cv.width=cv.height=Math.ceil(s*dpr);const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
  // Lighting is rendered once per source/radius. Source-atop keeps all new sheen inside the original silhouette.
@@ -532,4 +539,4 @@ function kpRenderFaceSetup(){
  });body.append(grid);body.scrollTop=scroll
 }
 async function outlinePhoto(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const src=document.createElement('canvas'),scale=Math.min(1,960/Math.max(im.width,im.height));src.width=Math.round(im.width*scale);src.height=Math.round(im.height*scale);const w=src.width,h=src.height;src.getContext('2d').drawImage(im,0,0,w,h);if(w===256&&h===256){const px=src.getContext('2d').getImageData(0,0,w,h).data;let clear=0,opaque=0;for(let k=3;k<px.length;k+=4){if(px[k]<16)clear++;if(px[k]>220)opaque++;}if(clear>256*256*.12&&opaque>256*256*.10)return src.toDataURL('image/png')}const {mesh,seg}=await getFaceTools();const result=await infer(mesh,src),lm=result.multiFaceLandmarks?.[0];if(!lm)throw new Error('顔を検出できませんでした。正面の顔写真を選んでください。');const chin=lm[152],fore=lm[10],left=lm[234],right=lm[454],fw=Math.abs(right.x-left.x)*w,fh=Math.abs(chin.y-fore.y)*h,cx=(left.x+right.x)*w/2,top=fore.y*h-fh*.43,bottom=chin.y*h+fh*.045,side=Math.max(fw*1.48,bottom-top)*1.10,cy=(top+bottom)/2;const res=await infer(seg,src);const mask=document.createElement('canvas');mask.width=w;mask.height=h;const mg=mask.getContext('2d');mg.drawImage(res.segmentationMask,0,0,w,h);const md=mg.getImageData(0,0,w,h);const alpha=md.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=(y*w+x)*4;const jaw=chin.y*h+fh*.025-fh*.20*Math.pow(Math.min(1,Math.abs(x-chin.x*w)/(fw*.65)),2);const fade=Math.max(0,Math.min(1,(jaw-y)/3));alpha[k+3]=Math.round(alpha[k+3]*fade)}mg.putImageData(md,0,0);const cut=document.createElement('canvas');cut.width=cut.height=256;const cg=cut.getContext('2d');cg.drawImage(src,cx-side/2,cy-side/2,side,side,10,10,236,236);cg.globalCompositeOperation='destination-in';cg.drawImage(mask,cx-side/2,cy-side/2,side,side,10,10,236,236);cg.globalCompositeOperation='source-over';const silhouette=document.createElement('canvas');silhouette.width=silhouette.height=256;const sg=silhouette.getContext('2d');sg.drawImage(cut,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='white';sg.fillRect(0,0,256,256);const out=document.createElement('canvas');out.width=out.height=256;const og=out.getContext('2d');for(let a=0;a<Math.PI*2;a+=Math.PI/16)og.drawImage(silhouette,Math.cos(a)*4,Math.sin(a)*4);og.drawImage(silhouette,0,0);og.drawImage(cut,0,0);return out.toDataURL('image/png')}finally{URL.revokeObjectURL(url)}}
-pics.forEach((p,i)=>{let d=document.createElement('div'),input=document.createElement('input');d.textContent='Lv.'+(i+1);input.type='file';input.accept='image/*';input.onchange=async function(){if(!this.files[0]||kpFaceBusy)return;const file=this.files[0],inputs=[...$('settings').querySelectorAll('input')];kpFaceBusy=true;inputs.forEach(el=>el.disabled=true);const status=document.createElement('small');status.textContent='AI切り抜き中…';d.append(status);try{const data=await kpRegisterFace(i,await outlinePhoto(file));p.src=data;await p.decode();for(const old of [...balls])if(old.p.t===i){const vc=visualCenter(old),v={...old.velocity},av=old.angularVelocity,angle=old.angle,born=old.p.born;remove(old);const fresh=add(vc.x,vc.y,i);Body.setAngle(fresh,angle);const now=visualCenter(fresh);Body.setPosition(fresh,{x:fresh.position.x+vc.x-now.x,y:fresh.position.y+vc.y-now.y});Body.setVelocity(fresh,v);Body.setAngularVelocity(fresh,av);fresh.p.born=born}chain();ui();status.textContent='完了'}catch(e){status.textContent='変更できませんでした';alert(e.message+'（元の写真は維持されます）')}finally{kpFaceBusy=false;inputs.forEach(el=>el.disabled=false);this.value=''}};const cameraLabel=document.createElement('label');cameraLabel.className='kpFacePick kpPlayCamera';cameraLabel.textContent='📷 カメラで撮る';const camera=document.createElement('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.setAttribute('aria-label','Lv.'+(i+1)+'をカメラで撮影');camera.onchange=input.onchange;cameraLabel.append(camera);d.append(input,cameraLabel);$('settings').append(d)});if(dailyMode){document.body.classList.add('kpDaily');$('kpDailyLink').href='kao-pop.html?v=225';$('kpDailyLink').textContent='← 通常モード';for(const id of ['kpDailyStart','kpDailyPlay','kpDailyResult'])$(id).hidden=false;$('kpPlay').textContent='▶ 今日の挑戦';}chain();reset();kpShow('start');kpRankSync();requestAnimationFrame(frame);</script></html>
+pics.forEach((p,i)=>{let d=document.createElement('div'),input=document.createElement('input');d.textContent='Lv.'+(i+1);input.type='file';input.accept='image/*';input.onchange=async function(){if(!this.files[0]||kpFaceBusy)return;const file=this.files[0],inputs=[...$('settings').querySelectorAll('input')];kpFaceBusy=true;inputs.forEach(el=>el.disabled=true);const status=document.createElement('small');status.textContent='AI切り抜き中…';d.append(status);try{const data=await kpRegisterFace(i,await outlinePhoto(file));p.src=data;await p.decode();for(const old of [...balls])if(old.p.t===i){const vc=visualCenter(old),v={...old.velocity},av=old.angularVelocity,angle=old.angle,born=old.p.born;remove(old);const fresh=add(vc.x,vc.y,i);Body.setAngle(fresh,angle);const now=visualCenter(fresh);Body.setPosition(fresh,{x:fresh.position.x+vc.x-now.x,y:fresh.position.y+vc.y-now.y});Body.setVelocity(fresh,v);Body.setAngularVelocity(fresh,av);fresh.p.born=born}chain();ui();status.textContent='完了'}catch(e){status.textContent='変更できませんでした';alert(e.message+'（元の写真は維持されます）')}finally{kpFaceBusy=false;inputs.forEach(el=>el.disabled=false);this.value=''}};const cameraLabel=document.createElement('label');cameraLabel.className='kpFacePick kpPlayCamera';cameraLabel.textContent='📷 カメラで撮る';const camera=document.createElement('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.setAttribute('aria-label','Lv.'+(i+1)+'をカメラで撮影');camera.onchange=input.onchange;cameraLabel.append(camera);d.append(input,cameraLabel);$('settings').append(d)});if(dailyMode){document.body.classList.add('kpDaily');$('kpDailyLink').href='kao-pop.html?v=226';$('kpDailyLink').textContent='← 通常モード';for(const id of ['kpDailyStart','kpDailyPlay','kpDailyResult'])$(id).hidden=false;$('kpPlay').textContent='▶ 今日の挑戦';}chain();reset();kpShow('start');kpRankSync();requestAnimationFrame(frame);</script></html>
