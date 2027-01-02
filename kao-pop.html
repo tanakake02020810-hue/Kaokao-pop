@@ -120,7 +120,29 @@ body[data-kp-layout="premium"] header #score,body[data-kp-layout="premium"] head
 .kpSetStatus{font-size:12px;color:#98617c;font-weight:800;margin:8px 0 0}
 #kpActiveSet{font-size:13px;font-weight:850;color:#925e73;margin:4px 0 7px}
 #kpScreens #kpFaceGrid .kpFaceSlot[data-default="pet"]{background:#fff0da;border-color:#efbf8f}
-</style><div id="kpScreens"><section id="kpStart"><div id="kpFaces"></div><h2>KAO POP</h2><small>かおかお合体ゲーム</small><p>同じ顔を合体させて、大きな顔を目指そう！</p><p>BEST SCORE <b id="kpStartBest">0</b></p><p id="kpTitleLine" class="kpTitleLine">称号：かおかお見習い</p><button id="kpPlay">▶ PLAY</button><button id="kpContinue" class="kpSecondary" hidden>つづきから</button><a id="kpDailyLink" class="kpDailyLink" href="kao-pop.html?v=231&amp;daily=1">📅 デイリーチャレンジ</a><p id="kpDailyStart" class="kpDailyLine" hidden></p><div class="kpSetupInvite"><button id="kpFaceSetup" class="kpSecondary" type="button">顔セットの登録・切り替え</button><p id="kpActiveSet" aria-live="polite">GTメンバー</p><p id="kpFaceStatus">11人の顔を登録して遊べます（初期キャラでも遊べます）</p><button id="kpNewSetStart" class="kpSecondary" type="button">＋ 新規を作る</button></div><div class="kpMenu"><button id="kpAlbum" class="kpSecondary">キャラクター図鑑</button><button id="kpHistory" class="kpSecondary">プレイ履歴</button><button id="kpOptions" class="kpSecondary">設定</button><button id="kpAchievements" class="kpSecondary">🏅 実績・称号</button></div><button id="kpMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッション</button><p id="kpMissionStart" class="kpMissionLine" aria-live="polite"></p><button id="kpRankButton" class="kpSecondary" type="button">🏆 ランキング</button><p id="kpSaveNotice" aria-live="polite"></p><p>ver.2.31</p><a href="./" style="display:block;margin:12px 0 0;color:inherit;font-size:14px;font-weight:800">← ゲーム選択</a></section><section id="kpResult" hidden><small>✦ GAME RESULT ✦</small><h2 style="font-size:38px">RESULT</h2><small>今回のスコア</small><b id="kpScore">0</b><div id="kpRecord"></div><p id="kpDailyResult" class="kpDailyLine" hidden></p><div id="kpStats"><div>最高記録<b id="kpBest">0</b></div><div>最大コンボ<b id="kpCombo">0</b></div></div><small>到達キャラクター</small><img id="kpReached" alt=""><b id="kpLevel"></b><div id="kpRemoved" style="margin:10px 0"></div><p id="kpMissionResult" class="kpMissionLine" aria-live="polite"></p><button id="kpResultMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッションを見る</button><button id="kpRetry">もう一度遊ぶ</button><button class="kpSecondary" id="kpHome">タイトルへ</button></section><section id="kpExtra" hidden><h2 id="kpExtraTitle" style="font-size:30px"></h2><div id="kpExtraBody"></div><button id="kpBack" class="kpSecondary">戻る</button></section></div><main><h1>KAO POP</h1><small>かおかお合体ゲーム · ver.2.31</small><header><div>スコア<b id="score">0</b></div><div>ベスト<b id="best">0</b></div><div>つぎの顔<b id="next"></b></div></header><div id="kpDailyPlay" class="kpDailyLine" hidden></div><div id="comboHud" aria-live="polite"></div><canvas id="c" width="360" height="500"></canvas><div id="kpItems" style="display:flex;gap:4px;margin:6px 0;flex-wrap:wrap"><button id="itBomb">💣 ボム</button><button id="itShuffle">🔀 シャッフル</button><button id="itUndo">↶ リターン</button><button id="itUp">⬆ 進化</button></div><small id="itHint" aria-live="polite"></small><nav><button id="left" style="display:none">◀</button><button id="drop" style="display:none">落とす！</button><button id="right" style="display:none">▶</button><button id="reset">↻</button><button id="sound">♪</button></nav><button id="kpPause">中断してタイトルへ</button><label id="kpLayoutQuick">レイアウト <select id="kpLayoutPlay" aria-label="ゲーム画面のレイアウト"></select></label><p>指で左右に動かして、離すと落下！</p><div id="kpChainTitle"><span>しんかの順番</span><span id="kpLevelNow">到達 Lv. — / 11</span></div><div id="chain"></div><details><summary>顔写真の変更</summary><div id="settings"></div></details></main><script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+/* v2.32 continuous face capture */
+#kpScreens .kpDeleteSet{background:#fff;color:#af4056;border-color:#e6a9b4}
+#kpCapturePanel{background:#fff7fb;border:1px solid #edc5dc;border-radius:20px;padding:12px;display:grid;gap:9px}
+#kpCapturePanel h3{margin:0;color:#9d507a;font-size:20px}
+#kpCapturePanel p{margin:0;font-size:13px}
+#kpCapturePanel .kpCaptureStage{position:relative;aspect-ratio:4/3;border-radius:17px;overflow:hidden;background:#36263b;display:grid;place-items:center;color:#ffe9f8}
+#kpCapturePanel video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#kpCapturePanel .kpCaptureStage[hidden],#kpCapturePanel video[hidden],#kpCapturePanel button[hidden],#kpCapturePanel label[hidden]{display:none!important}
+#kpCapturePanel .kpCaptureGuide{pointer-events:none;position:absolute;left:50%;top:50%;width:46%;height:80%;transform:translate(-50%,-50%);border:2px dashed #fff9;border-radius:50%;box-shadow:0 0 0 1000px #0001}
+#kpCapturePanel .kpCaptureStrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#kpCapturePanel .kpCaptureThumb{display:grid;gap:2px;min-width:0;border-radius:9px;padding:3px;background:#f6e3ed;font-size:11px;line-height:1.2}
+#kpCapturePanel .kpCaptureThumb[data-next="true"]{outline:2px solid #d34e9b;background:#fff0e1}
+#kpCapturePanel .kpCaptureThumb img{width:100%;aspect-ratio:1;object-fit:contain}
+#kpScreens #kpCaptureShutter{background:linear-gradient(#ffb3df,#dc52a6);font-size:20px;color:white;text-shadow:0 1px 2px #a3357c;border-color:#b04491;min-height:54px}
+#kpCapturePanel .kpCaptureFallback{position:relative;display:block;overflow:hidden;padding:11px;background:white;border:1px solid #e5afcc;border-radius:12px;color:#a54e80;font-weight:850}
+#kpCapturePanel .kpCaptureFallback input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#kpCapturePanel .kpCaptureFallback:has(input:disabled){opacity:.5}
+.kpFaceTextPanel{margin-top:14px;padding:11px;border:1px solid #e7bed0;border-radius:14px;background:#fff8f3;text-align:left}
+.kpFaceTextPanel summary{font-weight:850;color:#925e73;cursor:pointer}
+.kpFaceTextPanel .kpFaceMessage{display:grid;gap:5px;margin-top:12px;font-size:13px;color:#925e73}
+.kpFaceTextPanel textarea{font:500 16px/1.4 system-ui;min-height:65px;width:100%;border:1px solid #dda8bf;border-radius:10px;padding:8px;color:#70465b;background:white}
+.kpFaceTextPanel small[data-error="true"]{color:#b32d4c;font-weight:900}
+</style><div id="kpScreens"><section id="kpStart"><div id="kpFaces"></div><h2>KAO POP</h2><small>かおかお合体ゲーム</small><p>同じ顔を合体させて、大きな顔を目指そう！</p><p>BEST SCORE <b id="kpStartBest">0</b></p><p id="kpTitleLine" class="kpTitleLine">称号：かおかお見習い</p><button id="kpPlay">▶ PLAY</button><button id="kpContinue" class="kpSecondary" hidden>つづきから</button><a id="kpDailyLink" class="kpDailyLink" href="kao-pop.html?v=232&amp;daily=1">📅 デイリーチャレンジ</a><p id="kpDailyStart" class="kpDailyLine" hidden></p><div class="kpSetupInvite"><button id="kpFaceSetup" class="kpSecondary" type="button">顔セットの登録・切り替え</button><p id="kpActiveSet" aria-live="polite">GTメンバー</p><p id="kpFaceStatus">11人の顔を登録して遊べます（初期キャラでも遊べます）</p><button id="kpNewSetStart" class="kpSecondary" type="button">＋ 新規を作る</button></div><div class="kpMenu"><button id="kpAlbum" class="kpSecondary">キャラクター図鑑</button><button id="kpHistory" class="kpSecondary">プレイ履歴</button><button id="kpOptions" class="kpSecondary">設定</button><button id="kpAchievements" class="kpSecondary">🏅 実績・称号</button></div><button id="kpMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッション</button><p id="kpMissionStart" class="kpMissionLine" aria-live="polite"></p><button id="kpRankButton" class="kpSecondary" type="button">🏆 ランキング</button><p id="kpSaveNotice" aria-live="polite"></p><p>ver.2.32</p><a href="./" style="display:block;margin:12px 0 0;color:inherit;font-size:14px;font-weight:800">← ゲーム選択</a></section><section id="kpResult" hidden><small>✦ GAME RESULT ✦</small><h2 style="font-size:38px">RESULT</h2><small>今回のスコア</small><b id="kpScore">0</b><div id="kpRecord"></div><p id="kpDailyResult" class="kpDailyLine" hidden></p><div id="kpStats"><div>最高記録<b id="kpBest">0</b></div><div>最大コンボ<b id="kpCombo">0</b></div></div><small>到達キャラクター</small><img id="kpReached" alt=""><b id="kpLevel"></b><div id="kpRemoved" style="margin:10px 0"></div><p id="kpMissionResult" class="kpMissionLine" aria-live="polite"></p><button id="kpResultMissions" class="kpSecondary kpMissionButton" type="button">🎯 ミッションを見る</button><button id="kpRetry">もう一度遊ぶ</button><button class="kpSecondary" id="kpHome">タイトルへ</button></section><section id="kpExtra" hidden><h2 id="kpExtraTitle" style="font-size:30px"></h2><div id="kpExtraBody"></div><button id="kpBack" class="kpSecondary">戻る</button></section></div><main><h1>KAO POP</h1><small>かおかお合体ゲーム · ver.2.32</small><header><div>スコア<b id="score">0</b></div><div>ベスト<b id="best">0</b></div><div>つぎの顔<b id="next"></b></div></header><div id="kpDailyPlay" class="kpDailyLine" hidden></div><div id="comboHud" aria-live="polite"></div><canvas id="c" width="360" height="500"></canvas><div id="kpItems" style="display:flex;gap:4px;margin:6px 0;flex-wrap:wrap"><button id="itBomb">💣 ボム</button><button id="itShuffle">🔀 シャッフル</button><button id="itUndo">↶ リターン</button><button id="itUp">⬆ 進化</button></div><small id="itHint" aria-live="polite"></small><nav><button id="left" style="display:none">◀</button><button id="drop" style="display:none">落とす！</button><button id="right" style="display:none">▶</button><button id="reset">↻</button><button id="sound">♪</button></nav><button id="kpPause">中断してタイトルへ</button><label id="kpLayoutQuick">レイアウト <select id="kpLayoutPlay" aria-label="ゲーム画面のレイアウト"></select></label><p>指で左右に動かして、離すと落下！</p><div id="kpChainTitle"><span>しんかの順番</span><span id="kpLevelNow">到達 Lv. — / 11</span></div><div id="chain"></div><details><summary>顔写真の変更</summary><div id="settings"></div></details></main><script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
 const dailyMode=new URLSearchParams(location.search).get('daily')==='1';
 const dailyDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -220,13 +242,22 @@ async function kpInitFaceSets(){
  kpFaceBusy=true;
  try{
   const legacy={id:kpGTSetId,name:'GTメンバー',faces:kpSetPhotos(kpConfiguredFaces),messages:kpSetMessages(kpFaceMessages)};
-  const state=await kpFaceSetTransaction(old=>old?.sets?.length&&old.sets.some(s=>s.id===kpGTSetId)?old:{active:kpGTSetId,sets:[legacy]});
+  const state=await kpFaceSetTransaction(old=>old?.sets?.length?old:{active:kpGTSetId,sets:[legacy]});
   kpAdoptSets(state,state.active);kpFaceSetReady=true;
  }catch(e){kpFaceSetError='顔セットの保存を利用できません。現在の顔写真は変更していません。';}
  finally{kpFaceBusy=false;kpRefreshFaceStart();}
 }
 async function kpEditFaceSet(id,edit){const state=await kpFaceSetTransaction(old=>{const matched=old.sets.find(s=>s.id===id);if(!matched)throw Error('顔セットが見つかりません');return {...old,sets:old.sets.map(s=>s.id===id?edit(s):s)}});kpAdoptSets(state,kpFaceSetId)}
 async function kpSelectFaceSet(id){const state=await kpFaceSetTransaction(old=>{if(!old.sets.some(s=>s.id===id))throw Error('顔セットが見つかりません');return {...old,active:id}});kpAdoptSets(state,id)}
+async function kpDeleteCurrentSet(){
+ if(kpFaceBusy||kpRestartPending||!kpFaceSetReady)return;const target=kpCurrentFaceSet(),last=kpFaceSetState.sets.length===1;
+ if(!await kpOpenNotice('「'+target.name+'」を削除しますか？'+(last?' 最後のセットなので初期GTメンバーに戻ります。':'')+' スコアは残ります。'+(kpSaved?' 中断データはそのまま残ります。':''),'削除する'))return;
+ kpFaceBusy=true;try{const state=await kpFaceSetTransaction(old=>{
+  const sets=old.sets.filter(s=>s.id!==target.id);
+  if(!sets.length)sets.push({id:kpGTSetId,name:'GTメンバー',faces:Array(11).fill(null),messages:Array(4).fill('')});
+  return {...old,sets,active:sets.find(s=>s.id===old.active)?.id||sets[0].id};
+ });kpAdoptSets(state,state.active);kpRenderFaceSetup()}catch(e){await kpAlert(e.message||'削除できませんでした')}finally{kpFaceBusy=false}
+}
 function kpRenderSetPicker(body){
  const wrap=document.createElement('div');wrap.className='kpSetPicker';
  const title=document.createElement('label');title.textContent='保存した顔セット';title.htmlFor='kpSetSelect';
@@ -235,14 +266,15 @@ function kpRenderSetPicker(body){
  select.onchange=async()=>{if(kpFaceBusy)return;kpFaceBusy=true;select.disabled=true;try{await kpSelectFaceSet(select.value);kpRenderFaceSetup();}catch(e){await kpAlert('セットを切り替えられませんでした。元のセットは維持されています。');select.value=kpFaceSetId;}finally{kpFaceBusy=false;select.disabled=false}};
  const add=document.createElement('button');add.id='kpNewSet';add.type='button';add.textContent='＋ 新規を作る';add.disabled=!kpFaceSetReady;
  const form=document.createElement('form');form.id='kpNewSetForm';form.hidden=true;const name=document.createElement('input');name.id='kpNewSetName';name.placeholder='セット名（例：家族）';name.maxLength=24;name.required=true;name.setAttribute('aria-label','新しい顔セットの名前');
- const go=document.createElement('button');go.type='submit';go.textContent='登録を始める';const cancel=document.createElement('button');cancel.type='button';cancel.className='kpSecondary';cancel.textContent='キャンセル';cancel.onclick=()=>{form.hidden=true;name.value='';add.hidden=false};form.append(name,go,cancel);
+ const go=document.createElement('button');go.type='submit';go.textContent='連続撮影で登録を始める';const cancel=document.createElement('button');cancel.type='button';cancel.className='kpSecondary';cancel.textContent='キャンセル';cancel.onclick=()=>{form.hidden=true;name.value='';add.hidden=false};form.append(name,go,cancel);
  add.onclick=()=>{form.hidden=false;add.hidden=true;name.focus()};
  form.onsubmit=async e=>{e.preventDefault();if(kpFaceBusy)return;const n=name.value.trim();if(!n){name.focus();return}kpFaceBusy=true;go.disabled=true;
-  try{const id=window.crypto?.randomUUID?.()||('set-'+Date.now()+'-'+Math.random().toString(36).slice(2));const state=await kpFaceSetTransaction(old=>{if(old.sets.some(s=>s.name===n))throw Error('同じセット名がすでにあります');return {...old,active:id,sets:[...old.sets,{id,name:n,faces:Array(11).fill(null),messages:Array(4).fill('')}]}});kpAdoptSets(state,id);kpRenderFaceSetup();$('kpExtra').scrollIntoView({block:'start'})}
+  try{const id=window.crypto?.randomUUID?.()||('set-'+Date.now()+'-'+Math.random().toString(36).slice(2));const state=await kpFaceSetTransaction(old=>{if(old.sets.some(s=>s.name===n))throw Error('同じセット名がすでにあります');return {...old,active:id,sets:[...old.sets,{id,name:n,faces:Array(11).fill(null),messages:Array(4).fill('')}]}});kpAdoptSets(state,id);kpFaceBusy=false;kpOpenCapture();}
   catch(e){await kpAlert(e.message||'顔セットを作れませんでした。元のセットは維持しています。')}finally{kpFaceBusy=false;go.disabled=false}
  };
+ const del=document.createElement('button');del.id='kpDeleteSet';del.type='button';del.className='kpSecondary kpDeleteSet';del.textContent='選択中のセットを削除';del.disabled=!kpFaceSetReady;del.onclick=kpDeleteCurrentSet;
  const current=document.createElement('p');current.className='kpSetStatus';current.textContent='選択中：'+kpCurrentFaceSet().name+' ／ 変更は自動保存';
- wrap.append(title,select,add,form,current);
+ wrap.append(title,select,add,form,current,del);
  if(kpFaceSetError){const p=document.createElement('p');p.textContent=kpFaceSetError;wrap.append(p)}
  body.append(wrap)
 }
@@ -498,7 +530,7 @@ function kpConfirmRestart(message){return kpOpenNotice(message,'最初から遊�
 function kpAlert(message){return kpOpenNotice(message,'OK',false)}
 async function kpBegin(){if(kpFaceBusy||kpRestartPending)return;if(!dailyMode&&kpSetCount()<11){kpPanel('faces');return}if(kpSaved&&!await kpConfirmRestart('中断データを消して最初から遊びますか？'))return;kpFaceBusy=true;$('kpPlay').disabled=true;$('kpRetry').disabled=true;try{await kpApplyConfigured();if(!dailyMode){kpRunFaceSetId=kpFaceSetId;kpRunFaceMessages=kpFaceMessages.slice()}kpClearSave();reset();chain();kpShow('play');startMusic()}finally{kpFaceBusy=false;$('kpPlay').disabled=false;$('kpRetry').disabled=false}}
 function kpFinish(){if(kpMode!=='play')return;kpHistoryData.unshift({date:Date.now(),score,combo:kpMaxCombo,level:kpMaxLevel});kpHistoryData=kpHistoryData.slice(0,100);kpWrite('history',kpHistoryData);kpRankSync();kpCheckAchievements(true);kpMissionFinish();kpClearSave();$('kpScore').textContent=score;$('kpBest').textContent=best;$('kpCombo').textContent=kpMaxCombo;$('kpRecord').textContent=score>kpInitialBest?'✦ NEW RECORD! ✦':'';$('kpLevel').textContent=kpMaxLevel<0?'未到達':'Lv.'+(kpMaxLevel+1);$('kpReached').hidden=kpMaxLevel<0;if(kpMaxLevel>=0)$('kpReached').src=pics[kpMaxLevel].src;else $('kpReached').removeAttribute('src');const box=$('kpRemoved');box.replaceChildren();if(removedCounts.some(Boolean)){const title=document.createElement('small');title.textContent='消したキャラクター';box.append(title);const grid=document.createElement('div');grid.className='kpCollection';removedCounts.forEach((n,i)=>{if(!n)return;const d=document.createElement('div'),im=pics[i].cloneNode(),b=document.createElement('b');im.style.height='42px';b.textContent='× '+n;d.append(im,b);grid.append(d)});box.append(grid)}kpShow('result')}
-$('kpMissions').onclick=()=>kpPanel('missions');$('kpResultMissions').onclick=()=>kpPanel('missions');$('kpRankButton').onclick=()=>kpPanel('rank');$('kpAchievements').onclick=()=>kpPanel('achievements');$('kpContinue').onclick=kpResume;$('kpAlbum').onclick=()=>kpPanel('album');$('kpHistory').onclick=()=>kpPanel('history');$('kpOptions').onclick=()=>kpPanel('options');$('kpFaceSetup').onclick=()=>kpPanel('faces');$('kpNewSetStart').onclick=()=>{if(kpFaceBusy)return;kpPanel('faces');$('kpNewSet')?.click()};$('kpBack').onclick=()=>{if(!kpFaceBusy){const back=kpMissionBack;kpMissionBack='start';kpShow(back)}};$('kpPause').onclick=()=>{kpFinishShake(false);const ok=kpStore();$('kpSaveNotice').textContent=ok?'中断データを保存しました':'端末に保存できませんでした（この画面内のみ再開可能）';kpShow('start')};setInterval(()=>{if(kpMode==='play'&&!over&&!kpShaking())kpStore()},5000);document.addEventListener('visibilitychange',()=>{if(document.hidden){kpFinishShake(false);kpStore()}});window.addEventListener('pagehide',()=>{kpFinishShake(false);kpStore()});$('kpPlay').onclick=kpBegin;$('kpRetry').onclick=kpBegin;$('kpHome').onclick=()=>kpShow('start');
+$('kpMissions').onclick=()=>kpPanel('missions');$('kpResultMissions').onclick=()=>kpPanel('missions');$('kpRankButton').onclick=()=>kpPanel('rank');$('kpAchievements').onclick=()=>kpPanel('achievements');$('kpContinue').onclick=kpResume;$('kpAlbum').onclick=()=>kpPanel('album');$('kpHistory').onclick=()=>kpPanel('history');$('kpOptions').onclick=()=>kpPanel('options');$('kpFaceSetup').onclick=()=>kpPanel('faces');$('kpNewSetStart').onclick=()=>{if(kpFaceBusy)return;kpPanel('faces');$('kpNewSet')?.click()};$('kpBack').onclick=()=>{if(kpCaptureSession){kpCloseCapture();return}if(!kpFaceBusy){const back=kpMissionBack;kpMissionBack='start';kpShow(back)}};$('kpPause').onclick=()=>{kpFinishShake(false);const ok=kpStore();$('kpSaveNotice').textContent=ok?'中断データを保存しました':'端末に保存できませんでした（この画面内のみ再開可能）';kpShow('start')};setInterval(()=>{if(kpMode==='play'&&!over&&!kpShaking())kpStore()},5000);document.addEventListener('visibilitychange',()=>{if(document.hidden){kpFinishShake(false);kpStore()}});window.addEventListener('pagehide',()=>{kpFinishShake(false);kpStore()});$('kpPlay').onclick=kpBegin;$('kpRetry').onclick=kpBegin;$('kpHome').onclick=()=>kpShow('start');
 
 function reset(){kpFinishShake(false);cancelAim();document.querySelectorAll('.kpBombImpact').forEach(el=>el.remove());removedCounts=Array(11).fill(0);itemUses={bomb:1,shuffle:1,undo:1,up:1};itemMode="";undoState=null;itemUI();kpMaxCombo=0;kpMaxLevel=-1;kpInitialBest=best;recordShown=false;premiumFx=[];comboUntil=0;$('comboHud').textContent='';celebrations.forEach(el=>el.remove());celebrations=[];grandEffects=[];Composite.clear(world,false);Engine.clear(engine);walls();balls=[];queue=[];fx=[];texts=[];score=0;combo=0;shake=0;if(dailyMode)kpDailySeed=(dailyNumber^0x5a31f3b9)>>>0;cur=rand();next=rand();x=180;over=false;danger=0;last=-1000;ui()}
 function drop(){if(kpMode!=='play'||over||kpShakeLocked()||performance.now()-last<450)return;if(itemMode)return;undoState=snapshot();itemUI();const r=R[cur];add(aim(x,cur),85,cur);last=performance.now();cur=next;next=rand();tone(300,.05,.08,.6);ui()}
@@ -640,10 +672,89 @@ async function kpRoundPhoto(file){
  cg.beginPath();cg.arc(128,128,116,0,Math.PI*2);cg.clip();cg.drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,12,12,232,232);return cv.toDataURL('image/png')
  }finally{URL.revokeObjectURL(url)}
 }
+// A continuous camera session stays open across all 9 photos, excluding the two default pets.
+const kpCaptureSlots=[0,1,2,3,4,5,6,9,10];
+let kpCaptureSession=null;
+function kpCaptureMissing(set=kpCurrentFaceSet()){return kpCaptureSlots.filter(i=>!set.faces[i])}
+function kpStopCaptureStream(session=kpCaptureSession){
+ if(!session)return;session.requestId++;if(session.stream){session.stream.getTracks().forEach(t=>t.stop());session.stream=null}
+ if(session.video){session.video.srcObject=null;session.video.hidden=true}
+}
+function kpCloseCapture(){
+ const session=kpCaptureSession;if(!session||kpFaceBusy)return;
+ kpStopCaptureStream(session);kpCaptureSession=null;kpRenderFaceSetup();$('kpExtraBody').scrollTop=0;$('kpBack').textContent='保存してタイトルへ';
+}
+function kpCaptureRefresh(session){
+ if(kpCaptureSession!==session)return;
+ const set=kpCurrentFaceSet(),remaining=kpCaptureMissing(set),i=remaining[0],n=9-remaining.length;
+ session.progress.textContent=n+' / 9 人 撮影・登録済み';session.title.textContent=i===undefined?'全員の登録完了！':'次は Lv.'+(i+1)+' を撮影';
+ session.strip.replaceChildren();kpCaptureSlots.forEach(slot=>{
+  const card=document.createElement('div');card.className='kpCaptureThumb';if(slot===i)card.dataset.next='true';
+  const im=new Image();im.src=kpSetFace(slot,set);im.alt='';const lab=document.createElement('b');lab.textContent='Lv.'+(slot+1)+(set.faces[slot]?' ✓':'');card.append(im,lab);session.strip.append(card)
+ });
+ if(i===undefined){kpStopCaptureStream(session);session.stage.hidden=true;session.start.hidden=true;session.shutter.hidden=true;session.fallback.hidden=true;session.pick.hidden=true;session.info.textContent='うにちゃん・ジローも登録済み。文字は登録確認画面で後から編集できます。';session.done.textContent='登録を確認する';return}
+ session.shutter.disabled=kpFaceBusy||!session.stream||session.video.readyState<2;session.input.disabled=session.file.disabled=kpFaceBusy;
+}
+async function kpStartCaptureCamera(session){
+ if(kpCaptureSession!==session||session.stream||session.opening||!kpCaptureMissing().length)return;
+ session.opening=true;session.start.disabled=true;session.info.textContent='カメラを起動中…';const request=++session.requestId;
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Error('このブラウザでは未対応');
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}}});
+  if(kpCaptureSession!==session||session.requestId!==request){stream.getTracks().forEach(t=>t.stop());return}
+  session.stream=stream;session.video.hidden=false;session.video.srcObject=stream;await session.video.play();
+  if(kpCaptureSession!==session||session.requestId!==request)return;
+  session.start.hidden=true;session.shutter.hidden=false;session.fallback.hidden=true;session.info.textContent='顔を枠に合わせて撮影。撮った順番で自動登録します。';kpCaptureRefresh(session);
+ }catch(e){
+  if(kpCaptureSession!==session||session.requestId!==request)return;
+  kpStopCaptureStream(session);session.start.hidden=false;session.shutter.hidden=true;session.fallback.hidden=false;session.info.textContent='カメラを起動できませんでした。下の「端末のカメラで撮影」または写真選択で順番に登録できます。';
+ }finally{session.opening=false;session.start.disabled=false}
+}
+async function kpCaptureFile(session,file){
+ if(!file||kpCaptureSession!==session||kpFaceBusy)return;
+ const i=kpCaptureMissing()[0];if(i===undefined)return;
+ kpFaceBusy=true;session.shutter.disabled=session.input.disabled=session.file.disabled=session.done.disabled=true;session.start.disabled=true;$('kpBack').disabled=true;session.info.textContent='Lv.'+(i+1)+' の顔を切り抜いて保存中…';
+ try{
+  let data;try{data=await outlinePhoto(file)}catch(e){
+   if(!await kpOpenNotice('顔を自動で切り抜けませんでした。中央を丸く切り抜いて登録しますか？','登録する')){session.info.textContent='同じLv.をもう一度撮影できます。';return}
+   data=await kpRoundPhoto(file)
+  }
+  await kpRegisterFace(i,data);session.info.textContent='Lv.'+(i+1)+' 保存完了！ 次の人を撮影してください。';
+ }catch(e){session.info.textContent=e.message+'（同じLv.を再撮影できます）'}
+ finally{kpFaceBusy=false;session.done.disabled=session.start.disabled=$('kpBack').disabled=false;kpCaptureRefresh(session)}
+}
+function kpOpenCapture(){
+ if(kpFaceBusy||dailyMode||!kpFaceSetReady||!kpCaptureMissing().length)return;
+ const body=$('kpExtraBody');body.replaceChildren();$('kpExtraTitle').textContent='連続撮影登録';$('kpBack').textContent='途中保存して戻る';
+ const panel=document.createElement('div');panel.id='kpCapturePanel';
+ const title=document.createElement('h3'),progress=document.createElement('p');progress.setAttribute('aria-live','polite');
+ const stage=document.createElement('div');stage.className='kpCaptureStage';
+ const video=document.createElement('video');video.playsInline=true;video.muted=true;video.autoplay=true;video.hidden=true;
+ const guide=document.createElement('div');guide.className='kpCaptureGuide';stage.append(video,guide);
+ const info=document.createElement('p');info.setAttribute('aria-live','polite');info.textContent='写真は端末内に保存されます。';
+ const start=document.createElement('button');start.type='button';start.textContent='カメラを起動';
+ const shutter=document.createElement('button');shutter.type='button';shutter.id='kpCaptureShutter';shutter.textContent='● 撮影して登録';shutter.hidden=true;
+ const strip=document.createElement('div');strip.className='kpCaptureStrip';
+ const fallback=document.createElement('label'),pick=document.createElement('label');fallback.className=pick.className='kpCaptureFallback';fallback.textContent='端末のカメラで撮影';pick.textContent='写真から選ぶ';
+ const input=document.createElement('input'),file=document.createElement('input');input.type=file.type='file';input.accept=file.accept='image/*';input.setAttribute('capture','environment');input.setAttribute('aria-label','次の顔を端末のカメラで撮影');file.setAttribute('aria-label','次の顔写真を選ぶ');fallback.append(input);pick.append(file);
+ const done=document.createElement('button');done.type='button';done.className='kpSecondary';done.textContent='途中保存して登録確認へ';
+ const session={panel,title,progress,stage,video,info,start,shutter,strip,fallback,pick,input,file,done,stream:null,requestId:0,opening:false};kpCaptureSession=session;
+ start.onclick=()=>kpStartCaptureCamera(session);video.onloadeddata=()=>kpCaptureRefresh(session);
+ shutter.onclick=async()=>{if(kpFaceBusy||!session.stream||video.readyState<2)return;shutter.disabled=true;
+  const cv=document.createElement('canvas'),scale=Math.min(1,960/Math.max(video.videoWidth,video.videoHeight));cv.width=Math.round(video.videoWidth*scale);cv.height=Math.round(video.videoHeight*scale);cv.getContext('2d').drawImage(video,0,0,cv.width,cv.height);
+  const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',.92));if(blob)await kpCaptureFile(session,blob);else kpCaptureRefresh(session)
+ };
+ const chosen=e=>{const f=e.target.files[0];e.target.value='';return kpCaptureFile(session,f)};input.onchange=file.onchange=chosen;done.onclick=kpCloseCapture;
+ panel.append(title,progress,stage,info,start,shutter,strip,fallback,pick,done);body.append(panel);body.scrollTop=0;kpCaptureRefresh(session);kpStartCaptureCamera(session)
+}
+window.addEventListener('pagehide',()=>kpStopCaptureStream());
+window.addEventListener('pageshow',e=>{if(e.persisted&&kpCaptureSession&&kpCaptureMissing().length){const s=kpCaptureSession;s.start.hidden=false;s.shutter.hidden=true;s.fallback.hidden=false;s.info.textContent='カメラを起動して撮影を再開できます。'}});
 function kpRenderFaceSetup(){
- const body=$('kpExtraBody'),scroll=body.scrollTop;body.replaceChildren();kpRenderSetPicker(body);const set=kpCurrentFaceSet();
+ const body=$('kpExtraBody'),scroll=body.scrollTop;body.replaceChildren();$('kpExtraTitle').textContent='顔セット登録';kpRenderSetPicker(body);const set=kpCurrentFaceSet();
  const note=document.createElement('p');note.id='kpFaceNote';note.textContent='Lv.1〜11に好きな写真を登録できます。写真を選ぶか、カメラで直接撮影できます。顔は正面で大きく写った写真がおすすめ。登録内容はこの端末にセット別で自動保存されます。新規セットではうにちゃん（Lv.8）とジロー（Lv.9）が初期キャラです。残りの9枠に写真を登録して遊べます。Lv.8〜11は合体時に流れる文字を変更できます（48文字まで、空欄は初期メッセージ）。'+(kpSaved?' 新しい写真は次の新規ゲームから反映されます。中断中のゲームは元の写真で再開します。':'');body.append(note);
  const progress=document.createElement('p');progress.id='kpFaceProgress';progress.textContent=kpSetCount(set)+' / 11 枠登録済み';body.append(progress);
+ if(!dailyMode&&kpFaceSetReady&&set.id!==kpGTSetId&&kpCaptureMissing(set).length){const batch=document.createElement('button');batch.type='button';batch.id='kpCaptureContinue';batch.textContent='連続撮影で残りを登録';batch.onclick=kpOpenCapture;body.append(batch)}
+ if(!dailyMode){const edit=document.createElement('button');edit.type='button';edit.className='kpSecondary';edit.textContent='合体メッセージを後から編集';edit.onclick=()=>{const t=body.querySelector('.kpFaceTextPanel');if(t){t.open=true;t.scrollIntoView({block:'start'})}};body.append(edit)}
  const grid=document.createElement('div');grid.id='kpFaceGrid';
  kpConfiguredFaces.forEach((photo,i)=>{
   const d=document.createElement('div');d.className='kpFaceSlot';
@@ -665,9 +776,10 @@ function kpRenderFaceSetup(){
   const camera=document.createElement('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.setAttribute('aria-label','Lv.'+(i+1)+'をカメラで撮影');camera.onchange=input.onchange;cameraLabel.append(camera);
   d.append(title,im,state,label,cameraLabel);
   if(photo){const reset=document.createElement('button');reset.type='button';reset.className='kpSecondary kpFaceReset';reset.textContent=set.id===kpGTSetId||kpBaseSlots.has(i)?'初期キャラに戻す':'写真を外す';reset.onclick=()=>{if(!kpFaceBusy)kpResetFace(i)};d.append(reset)}
-  if(i>=7&&!dailyMode)d.append(kpMessageEditor(i));
   grid.append(d)
- });body.append(grid);body.scrollTop=scroll
+ });body.append(grid);
+ if(!dailyMode){const texts=document.createElement('details');texts.className='kpFaceTextPanel';const label=document.createElement('summary');label.textContent='合体メッセージを編集（Lv.8〜11）';texts.append(label);for(let i=7;i<11;i++){const h=document.createElement('b');h.textContent='Lv.'+(i+1);h.style.display='block';h.style.marginTop='12px';texts.append(h,kpMessageEditor(i))}body.append(texts)}
+ body.scrollTop=scroll
 }
 async function outlinePhoto(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const src=document.createElement('canvas'),scale=Math.min(1,960/Math.max(im.width,im.height));src.width=Math.round(im.width*scale);src.height=Math.round(im.height*scale);const w=src.width,h=src.height;src.getContext('2d').drawImage(im,0,0,w,h);if(w===256&&h===256){const px=src.getContext('2d').getImageData(0,0,w,h).data;let clear=0,opaque=0;for(let k=3;k<px.length;k+=4){if(px[k]<16)clear++;if(px[k]>220)opaque++;}if(clear>256*256*.12&&opaque>256*256*.10)return src.toDataURL('image/png')}const {mesh,seg}=await getFaceTools();const result=await infer(mesh,src),lm=result.multiFaceLandmarks?.[0];if(!lm)throw new Error('顔を検出できませんでした。正面の顔写真を選んでください。');const chin=lm[152],fore=lm[10],left=lm[234],right=lm[454],fw=Math.abs(right.x-left.x)*w,fh=Math.abs(chin.y-fore.y)*h,cx=(left.x+right.x)*w/2,top=fore.y*h-fh*.43,bottom=chin.y*h+fh*.045,side=Math.max(fw*1.48,bottom-top)*1.10,cy=(top+bottom)/2;const res=await infer(seg,src);const mask=document.createElement('canvas');mask.width=w;mask.height=h;const mg=mask.getContext('2d');mg.drawImage(res.segmentationMask,0,0,w,h);const md=mg.getImageData(0,0,w,h);const alpha=md.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=(y*w+x)*4;const jaw=chin.y*h+fh*.025-fh*.20*Math.pow(Math.min(1,Math.abs(x-chin.x*w)/(fw*.65)),2);const fade=Math.max(0,Math.min(1,(jaw-y)/3));alpha[k+3]=Math.round(alpha[k+3]*fade)}mg.putImageData(md,0,0);const cut=document.createElement('canvas');cut.width=cut.height=256;const cg=cut.getContext('2d');cg.drawImage(src,cx-side/2,cy-side/2,side,side,10,10,236,236);cg.globalCompositeOperation='destination-in';cg.drawImage(mask,cx-side/2,cy-side/2,side,side,10,10,236,236);cg.globalCompositeOperation='source-over';const silhouette=document.createElement('canvas');silhouette.width=silhouette.height=256;const sg=silhouette.getContext('2d');sg.drawImage(cut,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='white';sg.fillRect(0,0,256,256);const out=document.createElement('canvas');out.width=out.height=256;const og=out.getContext('2d');for(let a=0;a<Math.PI*2;a+=Math.PI/16)og.drawImage(silhouette,Math.cos(a)*4,Math.sin(a)*4);og.drawImage(silhouette,0,0);og.drawImage(cut,0,0);return out.toDataURL('image/png')}finally{URL.revokeObjectURL(url)}}
-pics.forEach((p,i)=>{let d=document.createElement('div'),input=document.createElement('input');d.textContent='Lv.'+(i+1);input.type='file';input.accept='image/*';input.onchange=async function(){if(!this.files[0]||kpFaceBusy)return;if(!dailyMode&&kpRunFaceSetId!==kpFaceSetId){this.value='';await kpAlert('中断時の顔セットで再開しています。写真変更はタイトルの顔セット登録から行ってください。');return}const file=this.files[0],inputs=[...$('settings').querySelectorAll('input')];kpFaceBusy=true;inputs.forEach(el=>el.disabled=true);const status=document.createElement('small');status.textContent='AI切り抜き中…';d.append(status);try{const data=await kpRegisterFace(i,await outlinePhoto(file));p.src=data;await p.decode();for(const old of [...balls])if(old.p.t===i){const vc=visualCenter(old),v={...old.velocity},av=old.angularVelocity,angle=old.angle,born=old.p.born;remove(old);const fresh=add(vc.x,vc.y,i);Body.setAngle(fresh,angle);const now=visualCenter(fresh);Body.setPosition(fresh,{x:fresh.position.x+vc.x-now.x,y:fresh.position.y+vc.y-now.y});Body.setVelocity(fresh,v);Body.setAngularVelocity(fresh,av);fresh.p.born=born}chain();ui();status.textContent='完了'}catch(e){status.textContent='変更できませんでした';await kpAlert(e.message+'（元の写真は維持されます）')}finally{kpFaceBusy=false;inputs.forEach(el=>el.disabled=false);this.value=''}};const cameraLabel=document.createElement('label');cameraLabel.className='kpFacePick kpPlayCamera';cameraLabel.textContent='📷 カメラで撮る';const camera=document.createElement('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.setAttribute('aria-label','Lv.'+(i+1)+'をカメラで撮影');camera.onchange=input.onchange;cameraLabel.append(camera);d.append(input,cameraLabel);$('settings').append(d)});if(dailyMode){document.body.classList.add('kpDaily');$('kpDailyLink').href='kao-pop.html?v=231';$('kpDailyLink').textContent='← 通常モード';for(const id of ['kpDailyStart','kpDailyPlay','kpDailyResult'])$(id).hidden=false;$('kpPlay').textContent='▶ 今日の挑戦';}chain();reset();kpShow('start');kpRankSync();requestAnimationFrame(frame);kpInitFaceSets();</script></html>
+pics.forEach((p,i)=>{let d=document.createElement('div'),input=document.createElement('input');d.textContent='Lv.'+(i+1);input.type='file';input.accept='image/*';input.onchange=async function(){if(!this.files[0]||kpFaceBusy)return;if(!dailyMode&&kpRunFaceSetId!==kpFaceSetId){this.value='';await kpAlert('中断時の顔セットで再開しています。写真変更はタイトルの顔セット登録から行ってください。');return}const file=this.files[0],inputs=[...$('settings').querySelectorAll('input')];kpFaceBusy=true;inputs.forEach(el=>el.disabled=true);const status=document.createElement('small');status.textContent='AI切り抜き中…';d.append(status);try{const data=await kpRegisterFace(i,await outlinePhoto(file));p.src=data;await p.decode();for(const old of [...balls])if(old.p.t===i){const vc=visualCenter(old),v={...old.velocity},av=old.angularVelocity,angle=old.angle,born=old.p.born;remove(old);const fresh=add(vc.x,vc.y,i);Body.setAngle(fresh,angle);const now=visualCenter(fresh);Body.setPosition(fresh,{x:fresh.position.x+vc.x-now.x,y:fresh.position.y+vc.y-now.y});Body.setVelocity(fresh,v);Body.setAngularVelocity(fresh,av);fresh.p.born=born}chain();ui();status.textContent='完了'}catch(e){status.textContent='変更できませんでした';await kpAlert(e.message+'（元の写真は維持されます）')}finally{kpFaceBusy=false;inputs.forEach(el=>el.disabled=false);this.value=''}};const cameraLabel=document.createElement('label');cameraLabel.className='kpFacePick kpPlayCamera';cameraLabel.textContent='📷 カメラで撮る';const camera=document.createElement('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.setAttribute('aria-label','Lv.'+(i+1)+'をカメラで撮影');camera.onchange=input.onchange;cameraLabel.append(camera);d.append(input,cameraLabel);$('settings').append(d)});if(dailyMode){document.body.classList.add('kpDaily');$('kpDailyLink').href='kao-pop.html?v=232';$('kpDailyLink').textContent='← 通常モード';for(const id of ['kpDailyStart','kpDailyPlay','kpDailyResult'])$(id).hidden=false;$('kpPlay').textContent='▶ 今日の挑戦';}chain();reset();kpShow('start');kpRankSync();requestAnimationFrame(frame);kpInitFaceSets();</script></html>
